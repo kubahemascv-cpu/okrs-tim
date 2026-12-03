@@ -158,6 +158,11 @@ details.card>.in{padding:0 16px 16px;border-top:1px solid var(--ln)}
 }
 
 /* ===== v-multi: tambahan ===== */
+.nav .ls{display:none}
+.tsw{border:none;background:none;text-align:left;padding:0}
+.tsw b::after{content:'▾';margin-left:6px;font-size:11px;color:var(--mut)}
+@media(max-width:480px){.nav .lf{display:none}.nav .ls{display:inline}.nav button{font-size:10.5px}}
+.nav button.hm{color:var(--ink)}
 .wk button{display:flex;align-items:center;justify-content:center}
 .metrics>*,.mc>div{min-width:0}.mc .l{overflow-wrap:anywhere}
 @media(max-width:359px){.metrics{grid-template-columns:1fr}.mc{padding:12px}}
@@ -1040,7 +1045,7 @@ function createOkr(){
 }
 
 // ═════════════ SHELL + RENDER ═════════════
-var NAV=[['ov','◎','Overview',0],['rv','↗','Review',0],['or','◉','Orang',0],['pl','✎','Plans',1],['st','⚙','Pengaturan',1]];
+var NAV=[['home','⌂','Home',0],['ov','◎','Overview',0],['rv','↗','Review',0],['or','◉','Orang',0],['pl','✎','Plans',1],['st','⚙','Pengaturan',1]];
 function logoB(){return '<div class="brand"><div class="logo">OKR</div><div><b>'+esc(CFG.brand)+'</b><small>'+esc(CFG.sub)+'</small></div></div>';}
 function setShell(on){var top=$('top'),nav=$('nav');document.body.classList.toggle('shell',on);nav.style.display=on?'':'none';top.style.display='';}
 function meBtn(){
@@ -1070,14 +1075,20 @@ function render(){
   setShell(true);
   $('topin').innerHTML='<button class="back" onclick="goHome()" aria-label="Kembali ke daftar OKR">'+CHL+'</button>'+logoB()+
     '<div class="sbo"><button class="back" onclick="goHome()">'+CHL+' Semua OKR</button><div class="dv" style="display:inline-block">'+esc(dv.singkat)+'</div><b>'+esc(o.nama)+'</b>'+(o.mulai?dLabel(o.mulai)+' – '+dLabel(o.selesai):'')+'</div>'+
-    '<div class="tt"><b>'+esc(o.nama)+'</b><small>'+esc(dv.nama)+(o.status!=='Aktif'?' · '+esc(o.status):'')+'</small></div>'+meBtn();
-  $('navin').innerHTML=NAV.map(function(n){var lock=n[3]&&!mgr;return '<button class="'+(S.tab===n[0]?'on':'')+'" onclick="goTab(\''+n[0]+'\')"><span class="ic">'+(lock?'🔒':n[1])+'</span><span>'+n[2]+'</span>'+(n[3]?'<span class="badge">MANAGER</span>':'')+'</button>';}).join('');
+    '<button class="tt tsw" onclick="okrSwitch()" aria-label="Pindah ke OKR lain"><b>'+esc(o.nama)+'</b><small>'+esc(dv.nama)+(o.status!=='Aktif'?' · '+esc(o.status):'')+' · ketuk untuk pindah OKR</small></button>'+meBtn();
+  $('navin').innerHTML=NAV.map(function(n){var lock=n[3]&&!mgr,hm=n[0]==='home';return '<button class="'+(S.tab===n[0]?'on':'')+(hm?' hm':'')+'" onclick="'+(hm?'goHome()':'goTab(\''+n[0]+'\')')+'"><span class="ic">'+(lock?'🔒':n[1])+'</span><span>'+(n[2]==='Pengaturan'?'<span class="lf">Pengaturan</span><span class="ls">Atur</span>':n[2])+'</span>'+(n[3]?'<span class="badge">MANAGER</span>':'')+'</button>';}).join('');
   var h='';
   if(S.err)h+='<div class="note warn">Gagal memuat data terbaru ('+esc(S.err)+'). Yang tampil adalah data terakhir di HP ini.</div>';
   if(o.status!=='Aktif')h+='<div class="ro"><b>'+esc(o.status)+'</b> OKR ini hanya bisa dibaca. '+(mgr?'Aktifkan lagi di tab Pengaturan kalau perlu mengubah.':'')+'</div>';
   else if(!S.who&&(S.tab==='ov'||S.tab==='or'))h+='<div class="idbar"><div style="flex:1"><b>Kamu hanya melihat</b><small>Pilih namamu untuk mengisi KR milikmu dan catatan mingguan.</small></div><button class="btn sm2" onclick="whoMenu()">Pilih nama</button></div>';
   h+=S.tab==='ov'?vOv():S.tab==='rv'?vReview():S.tab==='or'?vOrang():S.tab==='pl'?vPlans():vSet();
   v.innerHTML=h;fitAll();window.scrollTo(0,y);
+}
+function okrSwitch(){
+  var list=sortOkrs(LST.okrs.filter(function(x){return x.status!=='Arsip'||x.id===S.okr;}));
+  showModal('<div style="font-size:12px" class="hd">Pindah OKR</div><div class="pick" style="margin-top:10px;max-height:60vh;overflow:auto">'+
+    list.map(function(x){var dv=divOf(x.divisi);return '<button onclick="closeM();go(\'#/o/'+x.id+'\')"'+(x.id===S.okr?' style="border-color:var(--m);background:var(--ml)"':'')+'><div style="min-width:0"><b>'+esc(x.nama)+'</b><small>'+esc(dv.nama)+' · '+esc(x.status)+(x.id===S.okr?' · sedang dibuka':'')+'</small></div></button>';}).join('')+'</div>'+
+    '<div class="row" style="margin-top:14px"><button class="btn o sm2" onclick="closeM();goHome()">Semua OKR (Home)</button><button class="btn g sm2 sp" onclick="closeM()">Tutup</button></div>');
 }
 function retryOkr(){S.err='';S.nf=false;render();reload();}
 
