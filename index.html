@@ -12,11 +12,18 @@
 <link rel="apple-touch-icon" href="icon-512.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="preconnect" href="https://script.google.com" crossorigin>
+<link rel="preload" href="fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/poppins-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/poppins-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/poppins-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/poppins-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/poppins-latin-800-normal.woff2) format('woff2')}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--m:#D92D20;--md:#A5160E;--ml:#FDECEA;--mx:#FFF8F7;--ink:#1D1F23;--mut:#6B7077;--ln:#E7E8EA;--tr:#EFF0F2;--bg:#F7F7F8;--ch:#26292E;
   --ok:#16895A;--ok-l:#E4F5EC;--warn:#B26B00;--warn-l:#FFF1D6;--bad:#B3261E;--bad-l:#FBE7E5;--na:#80858C;--na-l:#EEF0F2;--over:#2457D6;--over-l:#E7EEFD;
-  --font:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
+  --font:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif}
 body{font-family:var(--font);background:var(--bg);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;padding-bottom:80px}
 button,input,select,textarea{font-family:inherit;color:inherit}
 button{cursor:pointer}
@@ -151,6 +158,9 @@ details.card>.in{padding:0 16px 16px;border-top:1px solid var(--ln)}
 }
 
 /* ===== v-multi: tambahan ===== */
+.wk button{display:flex;align-items:center;justify-content:center}
+.metrics>*,.mc>div{min-width:0}.mc .l{overflow-wrap:anywhere}
+@media(max-width:359px){.metrics{grid-template-columns:1fr}.mc{padding:12px}}
 .logo{background:var(--m)!important}
 .top{background:#fff}
 .back{display:inline-flex;align-items:center;gap:6px;border:none;background:none;font-weight:800;font-size:13.5px;color:var(--ink);padding:8px 8px 8px 0;white-space:nowrap}
@@ -251,6 +261,7 @@ var AVC=['#26292E','#D92D20','#5B6470','#B3261E','#3F4752','#E0574D','#7A828C','
 var PRESETS=['Rp','Chat','%','X'];
 var STAT={ok:['Aman','✓'],warn:['Waspada','!'],bad:['Tertinggal','✕'],na:['Belum diisi','–']};
 
+var CHL='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',CHR=CHL.replace('M15 5l-7 7 7 7','M9 5l7 7-7 7');
 // ═════════════ STATE ═════════════
 // S = state OKR yang sedang dibuka; D = datanya; LST = daftar semua OKR; R0 = rute; N = form Buat OKR; P = draf Plans
 var S={okr:'',tab:'ov',who:'',pin:'',pm:'',open:{},loaded:false,err:'',nf:false,busy:false,ukr:null,ri:null,sc:'w',gerr:'',pinCb:null};
@@ -835,7 +846,7 @@ function vReview(){
   if(!c)return h+'<div class="card pad mut sm">Periode tidak valid.</div>';
   var lab=rvNavLabel(c);
   h+='<div class="rv-top"><div class="seg scs" role="tablist" aria-label="Skala review" style="margin:0">'+['w','m','q'].map(function(x){return '<button role="tab" class="'+(S.sc===x?'on':'')+'" onclick="rvScale(\''+x+'\')">'+SC[x].lab+'</button>';}).join('')+'</div>'+
-    '<div class="wk"><button aria-label="Sebelumnya" onclick="rvGo(-1)"'+(c.idx<=0?' disabled':'')+'>‹</button><div><b>'+lab.t+'</b><small>'+lab.s+'</small></div><button aria-label="Berikutnya" onclick="rvGo(1)"'+(c.idx>=c.cur?' disabled':'')+'>›</button></div></div>';
+    '<div class="wk"><button aria-label="Sebelumnya" onclick="rvGo(-1)"'+(c.idx<=0?' disabled':'')+'>'+CHL+'</button><div><b>'+lab.t+'</b><small>'+lab.s+'</small></div><button aria-label="Berikutnya" onclick="rvGo(1)"'+(c.idx>=c.cur?' disabled':'')+'>'+CHR+'</button></div></div>';
   var all=actKrs('ANGGOTA'),PC={};   // Review hanya KR anggota (turunan). KR perusahaan hanya di Overview.
   all.forEach(function(k){PC[k.id]=paceOf(k,c.E,c.sl);});
   if(!all.length)return h+'<div class="card pad mut sm">Belum ada KR anggota. Manager mengisinya di tab Plans.</div>';
@@ -1044,21 +1055,21 @@ function render(){
     v.innerHTML=vHome();return;
   }
   if(r.v==='new'){
-    setShell(false);$('topin').innerHTML='<button class="back" onclick="goHome()">‹ OKRs</button><div class="tt"><b>Buat OKR</b></div>';
+    setShell(false);$('topin').innerHTML='<button class="back" onclick="goHome()">'+CHL+' OKRs</button><div class="tt"><b>Buat OKR</b></div>';
     v.innerHTML=vNew();return;
   }
   // ── di dalam satu OKR ──
-  if(S.nf){setShell(false);$('topin').innerHTML='<button class="back" onclick="goHome()">‹ OKRs</button>';v.innerHTML='<div class="gate"><div class="logo">OKR</div><div style="font-size:20px;font-weight:800">OKR tidak ditemukan</div><div class="mut sm" style="margin:6px 0 16px">OKR ini tidak ada (mungkin tautannya salah).</div><button class="btn w" onclick="goHome()">Ke daftar OKR</button></div>';return;}
+  if(S.nf){setShell(false);$('topin').innerHTML='<button class="back" onclick="goHome()">'+CHL+' OKRs</button>';v.innerHTML='<div class="gate"><div class="logo">OKR</div><div style="font-size:20px;font-weight:800">OKR tidak ditemukan</div><div class="mut sm" style="margin:6px 0 16px">OKR ini tidak ada (mungkin tautannya salah).</div><button class="btn w" onclick="goHome()">Ke daftar OKR</button></div>';return;}
   if(!S.loaded||!D.okr){
-    setShell(false);$('topin').innerHTML='<button class="back" onclick="goHome()">‹ OKRs</button><div class="tt"><b>Memuat OKR…</b></div>';
+    setShell(false);$('topin').innerHTML='<button class="back" onclick="goHome()">'+CHL+' OKRs</button><div class="tt"><b>Memuat OKR…</b></div>';
     v.innerHTML=S.err?'<div class="gate"><div class="note bad" style="text-align:left">Gagal memuat OKR: '+esc(S.err)+'</div><button class="btn w" onclick="retryOkr()">Coba lagi</button></div>':'<div class="okrs" style="max-width:900px"><div class="sk" style="height:90px"></div><div class="sk" style="height:200px"></div></div>';
     return;
   }
   if(!(D.v>=NEED_SCRIPT)){setShell(false);v.innerHTML='<div class="gate"><div class="logo">OKR</div><div class="note bad" style="text-align:left;margin-top:16px"><b>Apps Script belum diperbarui.</b><br>App ini butuh backend versi '+NEED_SCRIPT+'. Deploy ulang: Deploy › Manage deployments › pensil › Version: New.</div><button class="btn w" onclick="retryOkr()">Muat ulang</button></div>';return;}
   var o=D.okr,mgr=isMgr(),dv=divOf(o.divisi);
   setShell(true);
-  $('topin').innerHTML='<button class="back" onclick="goHome()" aria-label="Kembali ke daftar OKR">‹</button>'+logoB()+
-    '<div class="sbo"><button class="back" onclick="goHome()">‹ Semua OKR</button><div class="dv" style="display:inline-block">'+esc(dv.singkat)+'</div><b>'+esc(o.nama)+'</b>'+(o.mulai?dLabel(o.mulai)+' – '+dLabel(o.selesai):'')+'</div>'+
+  $('topin').innerHTML='<button class="back" onclick="goHome()" aria-label="Kembali ke daftar OKR">'+CHL+'</button>'+logoB()+
+    '<div class="sbo"><button class="back" onclick="goHome()">'+CHL+' Semua OKR</button><div class="dv" style="display:inline-block">'+esc(dv.singkat)+'</div><b>'+esc(o.nama)+'</b>'+(o.mulai?dLabel(o.mulai)+' – '+dLabel(o.selesai):'')+'</div>'+
     '<div class="tt"><b>'+esc(o.nama)+'</b><small>'+esc(dv.nama)+(o.status!=='Aktif'?' · '+esc(o.status):'')+'</small></div>'+meBtn();
   $('navin').innerHTML=NAV.map(function(n){var lock=n[3]&&!mgr;return '<button class="'+(S.tab===n[0]?'on':'')+'" onclick="goTab(\''+n[0]+'\')"><span class="ic">'+(lock?'🔒':n[1])+'</span><span>'+n[2]+'</span>'+(n[3]?'<span class="badge">MANAGER</span>':'')+'</button>';}).join('');
   var h='';

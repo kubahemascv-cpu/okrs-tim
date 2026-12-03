@@ -2,9 +2,9 @@
 // Nama cache memakai slug dari config.js, jadi beberapa app di satu origin (github.io) tidak saling menghapus cache.
 try { importScripts('config.js'); } catch (e) {}
 const SLUG = String((self.OKR_CONFIG && self.OKR_CONFIG.slug) || 'okr-multi').toLowerCase().replace(/[^a-z0-9-]/g, '-');
-const CACHE = 'okr-' + SLUG + '-v1';
+const CACHE = 'okr-' + SLUG + '-v2';
 const MINE = new RegExp('^okr-' + SLUG + '-v\\d+$');
-const ASSETS = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'config.js'];
+const ASSETS = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'config.js', 'fonts/poppins-latin-400-normal.woff2', 'fonts/poppins-latin-500-normal.woff2', 'fonts/poppins-latin-600-normal.woff2', 'fonts/poppins-latin-700-normal.woff2', 'fonts/poppins-latin-800-normal.woff2'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return Promise.all(ASSETS.map(function (a) { return c.add(a).catch(function () {}); })); }));
