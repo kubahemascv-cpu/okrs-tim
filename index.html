@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OKR</title>
+<meta name="theme-color" content="#FFFFFF">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OKR">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-512.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="preconnect" href="https://script.google.com" crossorigin>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--m:#D92D20;--md:#A5160E;--ml:#FDECEA;--mx:#FFF8F7;--ink:#1D1F23;--mut:#6B7077;--ln:#E7E8EA;--tr:#EFF0F2;--bg:#F7F7F8;--ch:#26292E;
+  --ok:#16895A;--ok-l:#E4F5EC;--warn:#B26B00;--warn-l:#FFF1D6;--bad:#B3261E;--bad-l:#FBE7E5;--na:#80858C;--na-l:#EEF0F2;--over:#2457D6;--over-l:#E7EEFD;
+  --font:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;padding-bottom:80px}
+button,input,select,textarea{font-family:inherit;color:inherit}
+button{cursor:pointer}
+.av{border-radius:50%;color:#fff;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.top{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--ln);padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top))}
+.top-in{display:flex;align-items:center;gap:10px}
+.logo{width:38px;height:34px;border-radius:11px;background:var(--m);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;color:#fff;flex:none}
+.brand{display:flex;align-items:center;gap:10px}.brand b{font-size:16px;display:block;line-height:1.15}.brand small{font-size:11.5px;color:var(--mut)}
+.who{margin-left:auto;display:flex;align-items:center;gap:8px;background:none;border:none;font-size:12.5px;font-weight:700}
+.who small{display:none;font-weight:500;color:var(--mut)}
+.wrap{padding:14px 12px 20px}
+.card{background:#fff;border:1px solid var(--ln);border-radius:14px;overflow:hidden;margin-bottom:14px;box-shadow:0 1px 2px rgba(20,21,24,.04)}
+.pad{padding:16px}
+.hd{font-size:11px;letter-spacing:.09em;font-weight:800;color:var(--mut);text-transform:uppercase}
+.mut{color:var(--mut)}.sm{font-size:12.5px;line-height:1.5}
+.vhead{margin:2px 4px 14px;display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}.vhead .t{font-size:26px;font-weight:800;letter-spacing:-.01em;line-height:1.15}.vhead .s{font-size:13px;color:var(--mut);margin-top:3px;flex-basis:100%}
+.row{display:flex;align-items:center;gap:10px}.sp{margin-left:auto}
+.pill{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--ml);color:var(--m)}
+.bar{height:8px;background:var(--tr);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;border-radius:5px;background:var(--m)}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.st-ok{background:var(--ok-l);color:var(--ok)}.st-warn{background:var(--warn-l);color:var(--warn)}.st-bad{background:var(--bad-l);color:var(--bad)}.st-na{background:var(--na-l);color:var(--na)}
+.sq{width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;flex:none}
+.btn{white-space:nowrap;border:none;border-radius:12px;background:var(--m);color:#fff;font-weight:800;font-size:14px;padding:0 18px;height:44px}
+.btn:disabled{opacity:.45;cursor:default}.btn.o{background:#fff;color:var(--m);border:1.5px solid var(--m)}.btn.g{background:var(--tr);color:var(--ink)}.btn.danger{background:var(--bad)}.btn.sm2{height:36px;font-size:13px;padding:0 14px}.btn.w{width:100%}
+.lnk{background:none;border:none;color:var(--m);font-weight:800;font-size:13.5px;padding:8px 2px}
+.inp,.sel,.ta{width:100%;border:1.5px solid var(--ln);border-radius:11px;background:#fff;padding:0 12px;font-size:14px;font-weight:600;outline:none}
+.inp,.sel{height:42px}.ta{padding:11px 12px;min-height:78px;resize:vertical;font-weight:500;line-height:1.5}
+.inp:focus,.sel:focus,.ta:focus{border-color:var(--m);box-shadow:0 0 0 3px var(--ml)}
+.lbl{display:block;font-size:11.5px;font-weight:700;color:var(--mut);margin:0 0 5px}
+.cnt{font-size:11.5px;color:var(--mut);text-align:right;margin:4px 2px 10px}.cnt.near{color:var(--warn);font-weight:700}.cnt.full{color:var(--bad);font-weight:700}
+.note{display:flex;gap:10px;font-size:12.5px;line-height:1.55;padding:11px 13px;border-radius:12px;background:#fff;border:1px solid var(--ln);margin-bottom:12px}
+.note.warn{background:var(--warn-l);border-color:#EDD596;color:#6B4300}.note.bad{background:var(--bad-l);border-color:#F1BDB8;color:#8A1A13}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+.mc{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:14px;display:flex;align-items:center;gap:12px}
+.ring{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}.ring b{width:35px;height:35px;background:#fff;border-radius:50%;display:block}
+.mc .v{font-size:21px;font-weight:800;line-height:1.1}.mc .l{font-size:12px;color:var(--mut);margin-top:2px}
+.obj{display:flex;align-items:center;gap:12px;padding:16px}.obj .hd{margin-bottom:3px}.obj b{font-size:17px;line-height:1.35}
+.obj.co{background:linear-gradient(120deg,#2B2E33 0%,#17181B 100%);color:#fff}.obj.co .hd{color:rgba(255,255,255,.82)}.obj.co .pill{background:var(--m);color:#fff}.obj.co b{font-size:18px}
+
+.wk{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--ln);border-radius:14px;padding:6px;margin-bottom:14px;width:fit-content;max-width:100%}
+.wk button{width:40px;height:40px;border:none;border-radius:10px;background:var(--ml);color:var(--m);font-size:22px;font-weight:800;flex:none}.wk button:disabled{opacity:.35;cursor:default}
+.wk div{padding:0 8px;min-width:0}.wk b{display:block;font-size:15px}.wk small{font-size:12px;color:var(--mut)}
+.vb{border-radius:18px;padding:18px 20px;color:#fff;margin-bottom:14px}.vb .big{font-size:28px;font-weight:800;line-height:1.15}.vb .sub{font-size:14.5px;line-height:1.5;margin-top:4px}
+.v-over{background:linear-gradient(120deg,#1E47B8,#2F6BF0)}.v-ok{background:linear-gradient(120deg,#0F7048,#1FA06B)}.v-warn{background:linear-gradient(120deg,#8A5200,#C27A06)}.v-bad{background:linear-gradient(120deg,#8E1A14,#C9302A)}.v-na{background:linear-gradient(120deg,#3A3D43,#5C6068)}
+.st-over{background:var(--over-l);color:var(--over)}
+.seg{display:flex;width:100%;max-width:480px;border:1px solid var(--ln);border-radius:12px;overflow:hidden;background:#fff}.seg button{flex:1;border:none;background:none;font-size:12.5px;font-weight:700;padding:6px 8px;min-height:38px;color:var(--mut);line-height:1.2}.seg button+button{border-left:1px solid var(--ln)}.seg button.on{background:var(--ml);color:var(--md)}
+.dh{font-size:12.5px;line-height:1.5;color:var(--mut);margin-top:6px}.dh.warn{color:#6B4300;background:var(--warn-l);border-radius:10px;padding:8px 10px}
+.rvt{padding:14px 16px 6px;font-size:12px;letter-spacing:.08em;font-weight:800;text-transform:uppercase;color:var(--mut)}
+.rvr{padding:12px 16px 14px;border-top:1px solid var(--ln)}.rvr-o{font-size:12.5px;color:var(--mut);margin:3px 0 0 0}.rvr-o b{color:var(--md)}
+.rvb{position:relative;height:8px;background:var(--tr);border-radius:5px;margin:14px 0 12px;--bc:var(--ok)}.rvb i{display:block;height:100%;border-radius:5px;background:var(--bc)}.rvb u{position:absolute;top:-4px;width:3px;height:16px;margin-left:-1.5px;border-radius:2px;background:var(--ink);opacity:.75}
+.rvb-pre{--bc:var(--na)}.rvb-warn{--bc:#DFA11A}.rvb-bad{--bc:var(--bad)}.rvb-over{--bc:var(--over)}
+.rvn{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rvn>div{background:var(--bg);border-radius:10px;padding:8px 10px;min-width:0}.rvn small{display:block;font-size:11px;color:var(--mut);line-height:1.35}.rvn b{display:block;font-size:14.5px;line-height:1.3;margin:2px 0;word-break:break-word}.sg{color:var(--ok)}.sw{color:var(--warn)}.sb{color:var(--bad)}
+.rvr-f{font-size:12.5px;line-height:1.5;border-radius:10px;padding:8px 10px;margin-top:8px}.rvr-f.bad{background:var(--bad-l);color:#8A1A13}.rvr-f.warn{background:var(--warn-l);color:#6B4300}.rvr{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"c t" "o o" "b b" "n n" "m m" "f f";column-gap:10px}
+.rvr>.chip{grid-area:c;align-self:start}.rvr-t{grid-area:t;min-width:0}.rvr>.rvr-o{grid-area:o}.rvr-bw{grid-area:b}.rvr>.rvn{grid-area:n}.rvr>.rvr-m{grid-area:m}.rvr>.rvr-f{grid-area:f}
+.rvr-t b{font-size:14.5px;line-height:1.35}.rvr-n,.rvd-v,.rvd-p,.rvd-w{display:none}.rvr-o{display:flex;gap:8px;align-items:center}.rvr-o .av{display:none}.rvr-m{font-size:13px;color:var(--mut);margin-top:5px;line-height:1.5}.rvr-m b{color:var(--ink)}
+.rh{display:none}
+.r{display:grid;grid-template-columns:28px 28px minmax(0,1fr) auto;grid-template-areas:"c s t t" ". . v p" ". . b b" ". . o x";column-gap:10px;row-gap:7px;align-items:center;padding:14px;border-top:1px solid var(--ln)}
+.r.kid{background:var(--mx);padding-left:40px}.r.kid .sq{width:22px;height:22px;font-size:11px}
+.r .c{grid-area:c}.r .s{grid-area:s}.r .t{grid-area:t;min-width:0}.r .p{grid-area:p;font-weight:800;font-size:14px;text-align:right}.r .o{grid-area:o}.r .v{grid-area:v;text-align:left;font-size:13px;color:var(--mut)}.r .v b{color:var(--ink);font-size:15px}.r .b{grid-area:b}.r .x{grid-area:x;display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.r .t b{display:block;font-size:14.5px;line-height:1.3}.r.kid .t b{font-size:13.5px}.r .t small{display:block;font-size:12px;color:var(--mut);margin-top:2px;line-height:1.4}
+.own span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.own{min-width:0;max-width:100%;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;background:none;border:none;padding:0;text-align:left}
+.chev{width:28px;height:28px;border:none;background:none;color:var(--mut);font-size:15px;font-weight:800;border-radius:8px}.chev:hover{background:var(--tr)}
+.upd{border:1.5px solid var(--m);background:#fff;color:var(--m);border-radius:99px;font-size:12px;font-weight:800;padding:4px 12px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--mut);padding:11px 16px;border-top:1px solid var(--ln)}
+.ptabs{display:flex;gap:8px;margin-bottom:12px;overflow-x:auto;padding-bottom:2px}.ptabs button{flex:none;border:1.5px solid var(--ln);background:#fff;border-radius:12px;padding:10px 18px;font-size:13px;font-weight:700;position:relative}
+.ptabs button.on{background:var(--m);color:#fff;border-color:var(--m)}.ptabs i{position:absolute;top:5px;right:7px;width:8px;height:8px;border-radius:50%;background:#F2B31D}
+.f{min-width:0}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pk{display:grid;grid-template-columns:.8fr 1.5fr 1fr;gap:10px;padding:14px 0;border-top:1px solid var(--ln);align-items:end}
+.pk .f-d{grid-column:1/-1}.pk .f-t{grid-column:1/-1}.pk .f-x{grid-column:1/3}.pk .ico{height:42px;border:none;background:none;font-size:18px;color:var(--mut);justify-self:end}
+.blk{border-top:1px solid var(--ln)}
+details.card>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer}
+details.card>summary::-webkit-details-marker{display:none}details.card>summary::after{content:'▸';margin-left:auto;color:var(--mut)}details[open].card>summary::after{content:'▾'}
+details.card>.in{padding:0 16px 16px;border-top:1px solid var(--ln)}
+.mrow{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;padding:13px 16px;border-top:1px solid var(--ln)}.mrow .who2{display:flex;align-items:center;gap:12px;min-width:0}.mrow .acts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.mrow.arch{opacity:.65}
+.danger-z{border:1.5px solid #EDB3AE;background:#FFFBFA}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--ln);padding:0 4px max(0px,env(safe-area-inset-bottom))}
+.nav-in{display:flex}.nav button{flex:1;border:none;background:none;border-top:3px solid transparent;padding:8px 2px 9px;font-size:11.5px;font-weight:600;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px}
+.nav button .ic{font-size:20px;line-height:1.1}.nav button.on{color:var(--m);font-weight:800;border-top-color:var(--m)}
+.nav .badge{display:none}
+.gate{max-width:400px;margin:9vh auto 0;padding:0 18px;text-align:center}.gate .logo{width:64px;height:58px;font-size:18px;border-radius:18px;margin:0 auto 18px}
+.pick{display:flex;flex-direction:column;gap:10px;text-align:left;margin-top:18px}.pick button{display:flex;align-items:center;gap:12px;border:1.5px solid var(--ln);background:#fff;border-radius:14px;padding:12px 14px;text-align:left}
+.pick button:hover{border-color:var(--m)}.pick b{display:block;font-size:15px}.pick small{font-size:12px;color:var(--mut)}
+.pin{letter-spacing:.5em;text-align:center;font-size:22px;font-weight:800}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:99px;font-size:12.5px;font-weight:700;z-index:120;max-width:90vw;box-shadow:0 8px 24px rgba(0,0,0,.25)}.toast.bad{background:var(--bad)}
+.spin{text-align:center;padding:60px 0;color:var(--mut);font-size:13px;font-weight:600}
+.ov{position:fixed;inset:0;background:rgba(20,21,24,.5);z-index:100;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;border-radius:22px 22px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom));width:100%;max-width:520px;box-shadow:0 -10px 40px rgba(0,0,0,.2)}
+.sheet .grab{width:40px;height:4px;background:var(--ln);border-radius:3px;margin:0 auto 14px}
+.bigin{height:54px;font-size:22px;font-weight:800;border-color:var(--m)}
+.sticky{position:sticky;bottom:72px;z-index:20;padding:10px 0}
+@media(min-width:1000px){
+  body{padding-bottom:0}
+  body.shell{padding-left:232px}
+  body.shell .top{position:fixed;left:0;top:0;bottom:0;width:232px;border-bottom:none;border-right:1px solid var(--ln);padding:22px 0}
+  body.shell .top-in{flex-direction:column;align-items:stretch;gap:0;height:100%}
+  .brand{padding:0 22px 22px}.logo{width:40px;height:40px;font-size:13px}.brand b{font-size:17px}
+  .who{margin:auto 0 0;padding:0 22px;text-align:left}.who small{display:block}
+  .nav{top:84px;bottom:84px;right:auto;width:232px;background:transparent;border:none;padding:0;z-index:61}
+  .nav-in{flex-direction:column}.nav button{flex:none;flex-direction:row;gap:12px;justify-content:flex-start;margin:2px 12px;padding:11px 12px;border-top:none;border-radius:11px;font-size:15px}
+  .nav button.on{background:var(--ml);color:var(--m)}.nav button .ic{width:22px;text-align:center;font-size:17px}
+  .nav .badge{display:inline;margin-left:auto;font-size:10px;font-weight:800;background:var(--tr);color:var(--mut);padding:2px 6px;border-radius:5px}
+  .wrap{padding:30px 36px 40px}.vhead .t{font-size:30px}.vhead .s{flex-basis:auto;margin:0 0 4px}
+  .metrics{grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}.mc{padding:18px 20px;gap:16px}.ring{width:56px;height:56px}.ring b{width:42px;height:42px}.mc .v{font-size:24px}
+  .obj{padding:20px 24px}
+  .rh{display:grid;grid-template-columns:34px 26px minmax(180px,1.7fr) 150px 190px minmax(120px,1fr) 56px 170px;gap:0 16px;padding:10px 24px;border-top:1px solid var(--ln);background:#FAFAFB}
+  .r{grid-template-columns:34px 26px minmax(180px,1.7fr) 150px 190px minmax(120px,1fr) 56px 170px;grid-template-areas:"c s t o v b p x";column-gap:16px;padding:16px 24px}
+  .r.kid{padding:12px 24px}
+  .r.kid .c{align-self:stretch;position:relative}
+  .r.kid .c::before{content:'';position:absolute;left:14px;top:-12px;height:calc(50% + 12px);width:56px;border-left:2px solid #D9DADD;border-bottom:2px solid #D9DADD;border-bottom-left-radius:10px}
+  .r.kid:not(.last) .c::after{content:'';position:absolute;left:14px;top:50%;bottom:-12px;border-left:2px solid #D9DADD}
+  .r.kid .s,.r.kid .t{transform:translateX(26px)}.r.kid .t{width:calc(100% - 26px)}
+  .r .v{text-align:left;font-size:14px}.r .p{font-size:14px}.r .x{flex-wrap:nowrap}
+  .pk{grid-template-columns:minmax(220px,2.2fr) 100px 100px 150px minmax(240px,1.8fr) 40px;gap:12px}.pk .f-t,.pk .f-x{grid-column:auto}.pk .f-d{grid-column:1/-1}
+  .mrow{grid-template-columns:minmax(200px,1.2fr) minmax(200px,1.4fr) 110px auto;padding:14px 24px}.mrow .acts{grid-column:auto}
+  .rvt{padding:16px 24px 8px}.rvr{padding:12px 24px 14px}.vb{padding:22px 28px}.vb .big{font-size:32px}
+  .sticky{bottom:14px}
+  .toast{bottom:28px;left:calc(50% + 116px)}
+  .ov{align-items:center}.sheet{border-radius:22px;padding-bottom:22px}
+}
+@media(min-width:1000px){
+  .rvr{grid-template-columns:minmax(260px,2.7fr) minmax(190px,2fr) 132px minmax(180px,1.4fr);grid-template-areas:"t b c o" "f f f f";column-gap:28px;row-gap:0;align-items:center;background:var(--bg);border:1px solid var(--ln);border-radius:16px;margin:10px 16px;padding:16px 22px}
+  .rvr>.chip{justify-self:start;align-self:center;font-size:12.5px;padding:5px 12px}
+  .rvr-t{display:flex;gap:14px;align-items:flex-start}.rvr-t b{font-size:15.5px;line-height:1.3}
+  .rvr-n{display:inline-flex;flex:none;width:32px;height:32px;border-radius:50%;background:var(--tr);color:var(--mut);font-weight:800;font-size:13px;align-items:center;justify-content:center}
+  .rvd-v{display:block;margin-top:4px;font-size:13.5px;color:var(--mut)}.rvd-v b{color:var(--ink);font-size:15px}.rvd-v i{font-style:normal;font-size:12px;margin-left:4px}
+  .rvr-bw .rvb{margin:0 0 8px}.rvr-bw .rvr-m{margin:0}
+  .rvd-p{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px;font-weight:700}.rvd-p b{font-size:14px;color:var(--ink)}
+  .rvr>.rvn,.rvr>.rvr-m{display:none}
+  .rvr-o{gap:10px;font-size:14.5px;font-weight:600;color:var(--ink);margin:0}.rvr-o .av{display:inline-flex}.rvr-o .dirtag{display:none}.rvd-w{display:block;font-size:12px;font-weight:500;color:var(--mut);margin-top:2px}
+  .rvr-f{margin-top:12px}
+}
+
+/* ===== v-multi: tambahan ===== */
+.logo{background:var(--m)!important}
+.top{background:#fff}
+.back{display:inline-flex;align-items:center;gap:6px;border:none;background:none;font-weight:800;font-size:13.5px;color:var(--ink);padding:8px 8px 8px 0;white-space:nowrap}
+.back:hover{color:var(--m)}
+.tt{min-width:0;flex:1}.tt b{display:block;font-size:15px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tt small{display:block;font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.me{display:flex;align-items:center;gap:8px;border:1.5px solid var(--ln);background:#fff;border-radius:99px;padding:4px 12px 4px 5px;font-size:12.5px;font-weight:700;max-width:46vw;min-width:0}
+.me span.n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.me.no{padding:7px 14px;border-color:var(--m);color:var(--m)}
+.me .mg{font-size:9.5px;font-weight:800;background:var(--ch);color:#fff;border-radius:5px;padding:2px 5px;letter-spacing:.04em}
+.home{max-width:1080px;margin:0 auto}
+.hhead{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:6px 4px 16px}
+.hhead .t{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.1}.hhead .s{font-size:13px;color:var(--mut);margin-top:4px;flex-basis:100%}
+.hh2{align-items:center;flex-wrap:nowrap}.hh2>div{flex:1;min-width:0}.hh2 .s{flex-basis:auto!important;margin:4px 0 0!important}.hh2 .btn{flex:none}
+body:not(.shell) .top-in{max-width:1080px;margin:0 auto}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px;align-items:center}
+.fc{border:1.5px solid var(--ln);background:#fff;border-radius:99px;padding:8px 16px;font-size:13px;font-weight:700;color:var(--ink)}
+.fc.on{background:var(--ch);border-color:var(--ch);color:#fff}
+.fc small{opacity:.65;font-weight:700;margin-left:5px}
+.tgl{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--mut);display:flex;gap:6px;align-items:center;background:none;border:none}
+.okrs{display:grid;grid-template-columns:1fr;gap:12px}
+.oc{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--ln);border-radius:16px;padding:16px 18px;box-shadow:0 1px 2px rgba(20,21,24,.04);transition:border-color .12s,box-shadow .12s}
+.oc:hover{border-color:#C9CBCF;box-shadow:0 6px 18px rgba(20,21,24,.07)}
+.oc:active{transform:scale(.995)}
+.oc .r1{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.dv{font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:var(--ch);color:#fff}
+
+.oc .nm{font-size:17px;font-weight:800;line-height:1.25;letter-spacing:-.005em}
+.oc .pr{font-size:12.5px;color:var(--mut);margin-top:3px}
+.oc .pg{display:flex;align-items:center;gap:12px;margin:14px 0 10px}
+.oc .pg .rvb{flex:1;margin:0}
+.oc .pg b{font-size:20px;font-weight:800;min-width:48px;text-align:right}
+.oc .ft{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut)}
+.oc .ft b{color:var(--ink)}
+.sk{background:linear-gradient(90deg,var(--tr),#F8F8F9,var(--tr));background-size:200% 100%;animation:sk 1.2s infinite linear;border-radius:12px}
+@keyframes sk{to{background-position:-200% 0}}
+.empty{text-align:center;padding:48px 20px}
+.empty .big{width:64px;height:64px;border-radius:20px;background:var(--m);margin:0 auto 14px;display:flex;align-items:center;justify-content:center}
+.empty b{font-size:19px;display:block}
+.fm{max-width:640px;margin:0 auto}
+.fm .f{margin-bottom:14px}
+.dvp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dvp button{border:1.5px solid var(--ln);background:#fff;border-radius:12px;padding:12px 14px;text-align:left;font-weight:800;font-size:14px}
+.dvp button small{display:block;font-weight:500;color:var(--mut);font-size:12px;margin-top:2px}
+.dvp button.on{border-color:var(--m);background:var(--ml);box-shadow:0 0 0 3px var(--ml)}
+.req{color:var(--m)}
+.lock{max-width:420px;margin:6vh auto 0;text-align:center}
+.lock .ic{width:56px;height:56px;border-radius:18px;background:var(--ch);color:#fff;font-size:24px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.stat-line{display:flex;gap:8px;flex-wrap:wrap}
+.stbtn{border:1.5px solid var(--ln);background:#fff;border-radius:10px;padding:8px 14px;font-size:13px;font-weight:700}
+.stbtn.on{background:var(--ch);color:#fff;border-color:var(--ch)}
+.ro{background:var(--na-l);border:1px solid var(--ln);border-radius:12px;padding:10px 14px;font-size:13px;margin-bottom:12px;display:flex;gap:10px;align-items:center}
+.idbar{display:flex;align-items:center;gap:12px;background:#fff;border:1px dashed var(--m);border-radius:14px;padding:12px 14px;margin-bottom:14px}
+.idbar b{display:block;font-size:14px}.idbar small{color:var(--mut);font-size:12px}
+.foot{margin:26px 0 8px;text-align:center}
+.foot button{background:none;border:none;color:var(--mut);font-size:12.5px;font-weight:600;text-decoration:underline;padding:8px}
+.scs{margin-bottom:12px}
+.scs .seg{max-width:360px}
+.rv-top{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.rv-top .wk{margin-bottom:0}
+.sbo{display:none;padding:0 22px 14px;font-size:12px;color:var(--mut)}
+.sbo b{display:block;color:var(--ink);font-size:15px;line-height:1.3;margin:8px 0 2px}
+.sbo .back{padding:0 0 8px;font-size:12.5px;color:var(--mut)}
+.dv.j{background:#fff;color:var(--ch);box-shadow:inset 0 0 0 1.5px var(--ch)}
+@media(min-width:700px){.okrs{grid-template-columns:1fr 1fr}.hhead .s{flex-basis:auto;margin:0 0 4px}}
+@media(min-width:1180px){.okrs{grid-template-columns:1fr 1fr 1fr}}
+body.shell .brand{display:none}
+@media(min-width:1000px){
+  body.shell .brand{display:flex}
+  body.shell .top-in .back{display:none}
+  body.shell .top-in{gap:0}
+  body.shell .sbo{display:block}
+  body.shell .tt{display:none}
+  body.shell .nav{top:196px}
+  body.shell .me{max-width:none;margin:auto 18px 0}
+  .home .hhead .t{font-size:32px}
+}
+</style>
+</head>
+<body>
+<div class="top" id="top"><div class="top-in" id="topin"></div></div>
+<div class="wrap" id="view"></div>
+<div class="nav" id="nav" style="display:none"><div class="nav-in" id="navin"></div></div>
+<div id="modal"></div>
+<div id="toastbox"></div>
+
+<script src="config.js"></script>
+<script>
+// ═════════════ KONFIG ═════════════
+// Pengaturan per-instalasi dibaca dari config.js (self.OKR_CONFIG). index.html dan sw.js tidak perlu diubah.
+var CFG=(function(){var d={appsScriptUrl:'',slug:'okr-multi',storage:'okrm',judul:'OKR',brand:'OKR',sub:'Semua OKR tim'},u=self.OKR_CONFIG||{},k;
+  for(k in u)if(Object.prototype.hasOwnProperty.call(u,k)&&u[k]!=null)d[k]=String(u[k]);
+  if(!/^[a-z][a-z0-9_]*$/i.test(d.storage))d.storage='okrm';return d;})();
+var CFG_OK=/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(CFG.appsScriptUrl);
+var APPS_SCRIPT_URL=CFG.appsScriptUrl;
+var NEED_SCRIPT=1;   // versi backend MINIMAL
+var MONTH_ID=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+var AVC=['#26292E','#D92D20','#5B6470','#B3261E','#3F4752','#E0574D','#7A828C','#8E1A14'];
+var PRESETS=['Rp','Chat','%','X'];
+var STAT={ok:['Aman','✓'],warn:['Waspada','!'],bad:['Tertinggal','✕'],na:['Belum diisi','–']};
+
+// ═════════════ STATE ═════════════
+// S = state OKR yang sedang dibuka; D = datanya; LST = daftar semua OKR; R0 = rute; N = form Buat OKR; P = draf Plans
+var S={okr:'',tab:'ov',who:'',pin:'',pm:'',open:{},loaded:false,err:'',nf:false,busy:false,ukr:null,ri:null,sc:'w',gerr:'',pinCb:null};
+var D={okr:null,periode:{mulai:'',selesai:''},members:[],objectives:[],krs:[],catatan:[],riwayat:[],v:0};
+var LST={divisi:[],okrs:[],loaded:false,err:'',fil:'all',arch:false};
+var R0={v:'home',id:'',tab:'ov',from:''};
+var N=null,P=null;
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function lk(k){return CFG.storage+'_'+k;}
+function ls(k,v){k=lk(k);try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){return null;}}
+function ss(k,v){k=lk(k);try{if(v===undefined)return sessionStorage.getItem(k);if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v);}catch(e){return null;}}
+function p2(n){return String(n).padStart(2,'0');}
+function dstr(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());}
+function today(){return dstr(new Date());}
+function pd(s){var a=s.split('-');return new Date(+a[0],+a[1]-1,+a[2]);}
+function weekStart(s){var d=pd(s||today());var w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);return dstr(d);}
+function dLabel(s){if(!s)return '—';var d=pd(s);return d.getDate()+' '+MONTH_ID[d.getMonth()].slice(0,3)+' '+d.getFullYear();}
+function dShort(s){var d=pd(s);return d.getDate()+' '+MONTH_ID[d.getMonth()].slice(0,3);}
+function dDiff(a,b){return Math.round((pd(a)-pd(b))/86400000);}
+function clamp(x,a,b){return Math.max(a,Math.min(b,x));}
+function uid(p){return p+'_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function toast(msg,bad){var t=document.createElement('div');t.className='toast'+(bad?' bad':'');t.textContent=msg;$('toastbox').appendChild(t);setTimeout(function(){t.remove();},bad?5500:2400);}
+function fmtN(n){return Number(n).toLocaleString('id-ID',{maximumFractionDigits:2});}
+function fmtV(n,sat){
+  if(n==null||n==='')return '—';n=Number(n);
+  if(sat==='Rp'){var a=Math.abs(n);
+    if(a>=1e9)return 'Rp '+fmtN(n/1e9)+' M';
+    if(a>=1e6)return 'Rp '+fmtN(n/1e6)+' jt';
+    if(a>=1e4)return 'Rp '+fmtN(n/1e3)+' rb';
+    return 'Rp '+fmtN(n);}
+  if(sat==='%')return fmtN(n)+'%';
+  return fmtN(n)+' '+sat;
+}
+// angka gaya Indonesia: "1.500.000" "1,5" "12.5"; "Rp 2jt" tidak didukung (sengaja, biar tidak salah tafsir)
+function parseNum(s){
+  s=String(s==null?'':s).replace(/rp/ig,'').replace(/\s/g,'');if(s==='')return null;
+  if(!/^-?[\d.,]+$/.test(s))return null;
+  if(s.indexOf(',')>=0)s=s.replace(/\./g,'').replace(',','.');
+  else if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');
+  var n=Number(s);return isFinite(n)?n:null;
+}
+function numStr(n){return n==null?'':String(n).replace('.',',');}
+function addD(s,n){var d=pd(s);d.setDate(d.getDate()+n);return dstr(d);}
+function addM(s,n){var d=pd(s),day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+n);var dim=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(day,dim));return dstr(d);}
+function ymd(s){return String(s||'').slice(0,10);}
+
+// ═════════════ DATA ═════════════
+function mem(id){return D.members.filter(function(m){return m.id===id;})[0]||null;}
+function actMembers(){return D.members.filter(function(m){return m.status==='Aktif';});}
+function me(){return mem(S.who);}
+function isMgr(){var m=me();return !!(m&&m.status==='Aktif'&&m.akses==='Manager'&&S.pin);}
+function writable(){return !!(D.okr&&D.okr.status==='Aktif');}
+function actKrs(level){return D.krs.filter(function(k){return k.status==='Aktif'&&(!level||k.level===level);});}
+function kidsOf(id){return D.krs.filter(function(k){return k.status==='Aktif'&&k.parentId===id;});}
+function krById(id){return D.krs.filter(function(k){return k.id===id;})[0]||null;}
+function objOf(mid){var id='o_'+(D.okr?D.okr.id:'')+'_'+(mid||'co');return (D.objectives.filter(function(o){return o.id===id;})[0]||{}).teks||'';}
+function canEdit(k){if(!writable())return false;if(isMgr())return true;if(k.level==='PERUSAHAAN')return false;var m=me();return !!(m&&m.status==='Aktif'&&m.akses!=='Manager'&&k.ownerId===m.id);}
+function avatar(id,sz){var m=mem(id),i=m?D.members.indexOf(m):0;sz=sz||26;
+  return '<span class="av" style="width:'+sz+'px;height:'+sz+'px;font-size:'+Math.round(sz*0.46)+'px;background:'+AVC[i%AVC.length]+'">'+esc(m?m.nama.charAt(0).toUpperCase():'?')+'</span>';}
+function perF(){var p=D.periode;if(!p||!p.mulai||!p.selesai)return null;var tot=dDiff(p.selesai,p.mulai);if(tot<=0)return null;return clamp(dDiff(today(),p.mulai)/tot,0,1);}
+function prog(k){if(k.nilai==null)return null;var aw=k.awal||0,d=k.target-aw;if(!d)return null;return clamp((k.nilai-aw)/d,0,1);}
+// Arah target tidak disimpan di sheet: diturunkan dari Awal vs Target. Awal > Target = makin kecil makin baik.
+function isDown(k){return k.awal!=null&&k.awal>k.target;}
+function tgtTxt(k){return (isDown(k)?'≤ ':'')+fmtV(k.target,k.satuan);}
+function rawProg(k){if(k.nilai==null)return null;var aw=k.awal||0,d=k.target-aw;if(!d)return null;return (k.nilai-aw)/d;}
+// 'worse' = nilai lebih jelek dari Awal. 'noawal' = Awal kosong tapi nilai sudah di atas target (curiga KR makin-kecil-makin-baik).
+function krWarn(k){if(k.nilai==null)return '';if(k.awal==null&&k.target>0&&k.nilai>k.target)return 'noawal';var r=rawProg(k);return r!=null&&r<0?'worse':'';}
+// Rasio capaian vs ritme. Lantai 0,1 pada f hanya melunakkan KR yang tertinggal di awal periode;
+// KR yang sudah di depan ritme (p >= f) tidak pernah dinilai di bawah 1, supaya chip tidak bertentangan dengan "lebih cepat".
+function ratioR(p,f){var d=Math.max(f,0.1);return p>=f?Math.max(1,p/d):p/d;}
+function stat(k){var p=prog(k);if(p==null)return 'na';if(p>=1)return 'ok';var f=perF();if(f==null)return 'na';if(rawProg(k)<0)return 'bad';var r=ratioR(p,f);return r>=1?'ok':r>=0.7?'warn':'bad';}
+function statLabel(k){var p=prog(k),st=stat(k);if(p==null)return 'Belum diisi';if(st==='na')return 'Atur periode';return STAT[st][0];}
+function avg(list){var v=list.map(prog).filter(function(x){return x!=null;});if(!v.length)return null;return v.reduce(function(a,b){return a+b;},0)/v.length;}
+function divOf(id){return LST.divisi.filter(function(d){return d.id===id;})[0]||{id:id,nama:id,singkat:id};}
+
+// ═════════════ API ═════════════
+function fetchJ(url,opt,ms,write){
+  var ctl=('AbortController' in self)?new AbortController():null,t=setTimeout(function(){if(ctl)ctl.abort();},ms||25000);
+  opt=opt||{};if(ctl)opt.signal=ctl.signal;
+  return fetch(url,opt).then(function(r){return r.json();}).then(function(j){clearTimeout(t);return j;},function(e){
+    clearTimeout(t);
+    throw new Error(e&&e.name==='AbortError'?(write?'Server terlalu lama membalas. Data mungkin sudah tersimpan, muat ulang untuk memastikan.':'Server terlalu lama membalas. Coba lagi.'):'Tidak bisa terhubung ke server. Cek internet lalu coba lagi.');});
+}
+function apiPost(body){
+  return fetchJ(APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)},28000,true)
+    .then(function(j){if(!j.ok)throw new Error(j.error||'Gagal');return j;});
+}
+function act(body){ // aksi bertanda: Manager membawa PIN OKR ini, anggota umum membawa ID-nya
+  body.okr=S.okr;body.by=S.who;if(isMgr())body.mpin=S.pin;
+  return apiPost(body).catch(function(e){
+    var m=String(e.message||e);
+    if(m==='PIN Manager salah'||m==='PIN Manager wajib'){lockOut();S.gerr='PIN tidak berlaku lagi (mungkin sudah diganti). Masukkan PIN yang baru.';render();}
+    throw e;});
+}
+function lockOut(){var m=me();if(m&&m.akses==='Manager'){S.who='';ls('who_'+S.okr,null);}S.pin='';ss('pin_'+S.okr,null);}
+
+// ── daftar OKR ──
+function loadList(){
+  return fetchJ(APPS_SCRIPT_URL+'?action=list&cb='+Date.now()).then(function(j){
+    if(!j.ok)throw new Error(j.error||'Respons tidak dikenal');
+    LST.divisi=j.divisi||[];LST.okrs=j.okrs||[];LST.loaded=true;LST.err='';
+    ls('list',JSON.stringify({divisi:LST.divisi,okrs:LST.okrs}));
+  }).catch(function(e){LST.err=String(e.message||e);});
+}
+// ── isi satu OKR ──
+function saveCache(){try{ls('d_'+S.okr,JSON.stringify({okr:D.okr,periode:D.periode,members:D.members,objectives:D.objectives,krs:D.krs,catatan:D.catatan,riwayat:D.riwayat,v:D.v}));}catch(e){}}
+function applyData(j){D={okr:j.okr||null,periode:j.periode||{mulai:'',selesai:''},members:j.members||[],objectives:j.objectives||[],krs:j.krs||[],catatan:j.catatan||[],riwayat:j.riwayat||[],v:j.v};}
+function emptyData(){D={okr:null,periode:{mulai:'',selesai:''},members:[],objectives:[],krs:[],catatan:[],riwayat:[],v:0};}
+function load(){
+  var id=S.okr;
+  return fetchJ(APPS_SCRIPT_URL+'?action=load&okr='+encodeURIComponent(id)+'&cb='+Date.now()).then(function(j){
+    if(S.okr!==id)return;
+    if(!j.ok)throw new Error(j.error||'Respons tidak dikenal');
+    applyData(j);S.loaded=true;S.err='';S.nf=false;saveCache();checkSession();
+  }).catch(function(e){
+    if(S.okr!==id)return;
+    S.err=String(e.message||e);
+    if(/OKR tidak ditemukan/.test(S.err)){S.nf=true;S.loaded=false;ls('d_'+id,null);}
+  });
+}
+function reload(){var id=S.okr;return load().then(function(){if(S.okr===id)render();});}
+function checkSession(){
+  var m=me();
+  if(S.who&&(!m||m.status!=='Aktif'||(m.akses==='Manager'&&!S.pin))){S.who='';S.pin='';ls('who_'+S.okr,null);ss('pin_'+S.okr,null);}
+}
+function typing(){return document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);}
+function refreshQuiet(){
+  if(S.busy||$('modal').innerHTML||typing())return;
+  if(R0.v==='home'){loadList().then(function(){if(R0.v==='home'&&!typing()&&!$('modal').innerHTML)render();});}
+  else if(R0.v==='okr'){var id=S.okr;load().then(function(){if(S.okr===id&&!S.busy&&!$('modal').innerHTML&&!typing())render();});}
+}
+
+// ═════════════ RUTE (hash) ═════════════
+// #/ = daftar OKR · #/new = buat OKR · #/o/<id>[/ov|rv|or|pl|st]
+function dec(s){try{return decodeURIComponent(s);}catch(e){return '';}}
+function parseHash(){
+  var h=(location.hash||'').replace(/^#\/?/,'').split('/');
+  if(h[0]==='o'&&h[1]&&/^[A-Za-z0-9_-]+$/.test(dec(h[1])))return {v:'okr',id:dec(h[1]),tab:/^(ov|rv|or|pl|st)$/.test(h[2])?h[2]:'ov',from:''};
+  if(h[0]==='new')return {v:'new',id:'',tab:'ov',from:/^[A-Za-z0-9_-]+$/.test(dec(h[1]||''))?dec(h[1]):''};
+  return {v:'home',id:'',tab:'ov',from:''};
+}
+function go(h){if(location.hash===h){route();}else location.hash=h;}
+function goTab(t){go('#/o/'+S.okr+'/'+t);}
+function goHome(){P=null;N=null;go('#/');}
+function route(){
+  var r=parseHash();R0=r;
+  if(r.v==='okr'){
+    if(S.okr!==r.id)enterOkr(r.id);
+    S.tab=r.tab;
+  } else if(r.v==='new'){if(r.from)N=newForm(r.from);else N=N||newForm('');}
+  else{ if(S.okr){S.okr='';P=null;} }
+  closeM();render();window.scrollTo(0,0);
+  if(r.v==='home')loadList().then(function(){if(R0.v==='home'&&!typing())render();});
+  if(r.v==='new'&&!LST.loaded)loadList().then(function(){if(R0.v==='new'&&!typing())render();});
+}
+function enterOkr(id){
+  S.okr=id;S.tab='ov';S.loaded=false;S.err='';S.nf=false;S.busy=false;S.ukr=null;S.ri=null;S.sc='w';S.pm='';S.open={};S.gerr='';P=null;
+  S.who=ls('who_'+id)||'';S.pin=ss('pin_'+id)||'';
+  emptyData();
+  try{var c=JSON.parse(ls('d_'+id)||'null');if(c&&c.members&&c.okr&&c.okr.id===id){applyData(c);S.loaded=true;checkSession();}}catch(e){}
+  if(!LST.loaded){try{var l=JSON.parse(ls('list')||'null');if(l&&l.okrs){LST.divisi=l.divisi||[];LST.okrs=l.okrs;LST.loaded=true;}}catch(e){}}
+  load().then(function(){if(S.okr===id)render();});
+  loadList().then(function(){if(S.okr===id&&!S.busy&&!typing()&&!$('modal').innerHTML)render();});
+}
+
+// ═════════════ IDENTITAS + PIN MANAGER ═════════════
+function whoMenu(){
+  var ms=actMembers();
+  showModal('<div style="font-size:12px" class="hd">Siapa kamu di OKR ini?</div><div class="mut sm" style="margin:4px 0 6px">Pilih namamu untuk mengisi KR milikmu. Tanpa memilih, kamu hanya bisa melihat. Nama Manager butuh PIN OKR.</div><div class="pick">'+
+    ms.map(function(m){return '<button onclick="pickMember(\''+m.id+'\')">'+avatar(m.id,38)+'<div><b>'+esc(m.nama)+'</b><small>'+esc(m.posisi||'—')+(m.akses==='Manager'?' · pakai PIN':'')+(m.id===S.who?' · kamu sekarang':'')+'</small></div></button>';}).join('')+'</div>'+
+    '<div class="row" style="margin-top:14px">'+(S.who?'<button class="btn g sm2" onclick="signOut()">Keluar (hanya lihat)</button>':'')+'<button class="btn g sm2 sp" onclick="closeM()">Tutup</button></div>');
+}
+function pickMember(id){
+  var m=mem(id);if(!m)return;
+  if(m.akses==='Manager'){
+    if(S.pin&&S.who===id){closeM();return;}
+    askPin(null,m);return;
+  }
+  S.who=id;S.pin='';ls('who_'+S.okr,id);ss('pin_'+S.okr,null);S.pm=id;S.gerr='';closeM();render();
+}
+function signOut(){S.who='';S.pin='';ls('who_'+S.okr,null);ss('pin_'+S.okr,null);P=null;closeM();render();}
+function mgrName(){var m=D.members.filter(function(x){return x.akses==='Manager'&&x.status==='Aktif';})[0];return m?m.nama:'Manager';}
+function pinBox(x){return '<div id="pine'+x+'"></div><input class="inp pin" id="pinin'+x+'" type="password" inputmode="numeric" autocomplete="off" maxlength="8" onkeydown="if(event.key===\'Enter\')submitPin(\''+x+'\')">';}
+function askPin(cb,m){
+  S.pinCb=cb||null;
+  showModal('<div style="font-size:12px" class="hd">PIN OKR</div><div style="font-weight:800;font-size:17px;margin:4px 0 4px">Masuk sebagai Manager'+(m?' · '+esc(m.nama):'')+'</div><div class="mut sm" style="margin-bottom:12px">PIN dibuat saat OKR ini dibuat. Berlaku hanya untuk OKR ini dan hilang saat app ditutup.</div>'+pinBox('m')+
+    '<div class="row" style="margin-top:14px"><button class="btn g" onclick="closeM()">Batal</button><button class="btn sp" id="pinbtnm" onclick="submitPin(\'m\')" style="flex:1">Masuk</button></div>');
+  setTimeout(function(){var e=$('pininm');if(e)e.focus();},60);
+}
+function submitPin(x){
+  x=x||'';var pin=($('pinin'+x).value||'').trim(),pe=$('pine'+x),b=$('pinbtn'+x),id=S.okr;
+  if(!pin){pe.innerHTML='<div class="note bad">Isi PIN OKR</div>';return;}
+  b.disabled=true;b.textContent='Memeriksa…';pe.innerHTML='';
+  apiPost({action:'auth',okr:id,mpin:pin}).then(function(j){
+    if(S.okr!==id)return;
+    S.pin=pin;ss('pin_'+id,pin);S.gerr='';
+    if(j.managerId){S.who=j.managerId;ls('who_'+id,S.who);S.pm=S.who;}
+    var cb=S.pinCb;S.pinCb=null;closeM();render();if(cb)cb();
+  }).catch(function(e){var bb=$('pinbtn'+x);if(bb){bb.disabled=false;bb.textContent='Masuk';}var p=$('pine'+x);if(p)p.innerHTML='<div class="note bad">'+esc(String(e.message||e))+'</div>';var i=$('pinin'+x);if(i){i.value='';i.focus();}});
+}
+
+// ═════════════ MODAL ═════════════
+function showModal(html){$('modal').innerHTML='<div class="ov" onclick="if(event.target===this)closeM()"><div class="sheet"><div class="grab"></div>'+html+'</div></div>';}
+function closeM(){var m=$('modal');if(m)m.innerHTML='';S.ukr=null;}
+
+// ═════════════ TEXTAREA + DRAF ═════════════
+function taBox(id,max,val){return '<textarea class="ta" id="'+id+'" maxlength="'+max+'" data-max="'+max+'" oninput="taFit(this);ciDraft()">'+esc(val||'')+'</textarea><div class="cnt" id="'+id+'_cnt"></div>';}
+function taFit(e){
+  e.style.height='auto';e.style.height=Math.min(e.scrollHeight+2,480)+'px';
+  var c=$(e.id+'_cnt'),m=+e.getAttribute('data-max'),n=e.value.length;
+  if(c){c.textContent=n.toLocaleString('id-ID')+' / '+m.toLocaleString('id-ID')+' karakter';c.className='cnt'+(n>=m?' full':n>=m*0.9?' near':'');}
+}
+function fitAll(){var a=document.querySelectorAll('textarea[data-max]');for(var i=0;i<a.length;i++)taFit(a[i]);}
+function ciKey(w){return lk('draft_'+S.okr+'_'+S.who+'_'+w);}
+function ciDraftGet(w){try{var v=localStorage.getItem(ciKey(w));return v?JSON.parse(v):null;}catch(e){return null;}}
+function ciDraft(){try{var b=$('hb'),t=$('tk');if(!b||!t)return;localStorage.setItem(ciKey(weekStart()),JSON.stringify({b:b.value,t:t.value}));}catch(e){}}
+function ciDraftClear(w){try{localStorage.removeItem(ciKey(w));}catch(e){}}
+
+// ═════════════ REVIEW: kecepatan vs ritme yang dibutuhkan ═════════════
+function valAt(k,date){var best=null;for(var i=0;i<D.riwayat.length;i++){var r=D.riwayat[i];if(r.krId===k.id&&ymd(r.t)<=date)best=r.nilai;}return best;}
+var RV={pre:['Belum mulai','–'],done:['Tercapai','✓'],over:['Over','▲'],ok:['On track','✓'],warn:['Kurang','!'],bad:['Tertinggal','✕'],na:['Belum diisi','–']};
+function tierOf(p,f){var r=ratioR(p,f);return p>=1?'done':r>=1.3?'over':r>=1?'ok':r>=0.7?'warn':'bad';}
+// Skala review. Pekan = minggu kalender (Senin–Minggu). Bulan dan 3 Bulan dihitung dari TANGGAL MULAI OKR
+// (mulai 1 Des: Bulan 1 = 1–31 Des; 3 Bulan 1 = 1 Des–28 Feb), dipotong di tanggal selesai.
+var SC={w:{n:'pekan',lab:'Pekan',un:'minggu',days:7},m:{n:'bulan',lab:'Bulan',un:'bulan',days:30.4375},q:{n:'3 bulan',lab:'3 Bulan',un:'3 bulan',days:91.3125}};
+function slices(sc){
+  var per=D.periode,out=[];if(!per.mulai||!per.selesai||per.selesai<=per.mulai)return out;
+  var i,s,e,nx;
+  if(sc==='w'){s=weekStart(per.mulai);while(s<=per.selesai&&out.length<400){e=addD(s,6);out.push({s:s,e:e>per.selesai?per.selesai:e});s=addD(s,7);}return out;}
+  var step=sc==='q'?3:1;
+  for(i=0;i<400;i++){s=addM(per.mulai,i*step);if(s>per.selesai)break;nx=addM(per.mulai,(i+1)*step);e=addD(nx,-1);out.push({s:s,e:e>per.selesai?per.selesai:e});}
+  return out;
+}
+// posisi KR pada akhir hari E, untuk irisan waktu sl={s,e}
+function paceOf(k,E,sl){
+  var per=D.periode;if(!per.mulai||!per.selesai)return {st:'na',why:'periode'};
+  var total=dDiff(per.selesai,per.mulai);if(total<=0)return {st:'na',why:'periode'};
+  var vE=valAt(k,E);if(vE==null)return {st:'na',why:'nilai'};
+  var aw=k.awal||0,span=k.target-aw;if(!span)return {st:'na',why:'nilai'};
+  var rp=(vE-aw)/span,p=clamp(rp,0,1),f=clamp(dDiff(E,per.mulai)/total,0,1),pre=today()<per.mulai,st=pre?'pre':rp<0?'bad':tierOf(p,f);
+  var tw=aw+span*f,sg=span>0?1:-1,ahead=(vE-tw)*sg;           // ahead > 0 = lebih cepat dari rencana
+  var we=sl.e,fW=clamp(dDiff(we,per.mulai)/total,0,1),tww=aw+span*fW,toWk=(tww-vE)*sg;   // tww = target di AKHIR irisan; toWk > 0 = masih kurang
+  var fS=clamp(dDiff(addD(sl.s,-1),per.mulai)/total,0,1);
+  var vS=valAt(k,addD(sl.s,-1)),base=vS==null?aw:vS,gain=vE-base,req=span*(fW-fS),sp=req?gain/req:0;   // gain & req bertanda: naik (+) atau turun (−)
+  var upd=D.riwayat.some(function(x){return x.krId===k.id&&ymd(x.t)>=sl.s&&ymd(x.t)<=E;});
+  var wl=dDiff(per.selesai,E)/SC[S.sc].days,need=wl>0?(k.target-vE)/wl:null;
+  if(need!=null&&need*span<=0)need=null;                      // sudah lewat target / tak perlu gerak lagi
+  var spt=!upd?'stale':sp>=1.3?'fast':sp>=0.7?'ok':sp>0?'slow':'flat';
+  return {st:st,pre:pre,p:p,f:f,r:ratioR(p,f),vE:vE,gain:gain,req:req,upd:upd,need:need,wl:wl,spt:spt,tw:tw,tww:tww,we:we,toWk:toWk,fW:fW,ahead:ahead,worse:rp<0,down:span<0,aw:aw};
+}
+function fmtD(n,sat){var a=Math.abs(n);return (n<0?'−':'+')+fmtV(a,sat);}
+function mvTxt(n,sat){if(Math.abs(n)<1e-9)return 'tidak bergerak';return (n<0?'turun ':'naik ')+fmtR(Math.abs(n),sat);}
+// Review: semua angka dibulatkan ke bilangan bulat, tanpa desimal/koma. Rupiah ditulis penuh (Rp 1.250.000), bukan "Rp 1,25 jt".
+function fmtR(n,sat){n=Math.round(Number(n));var t=Math.abs(n).toLocaleString('id-ID'),sg=n<0?'−':'';
+  if(sat==='Rp')return sg+'Rp '+t;if(sat==='%')return sg+t+'%';return sg+t+' '+sat;}
+function tgtR(k){return (isDown(k)?'≤ ':'')+fmtR(k.target,k.satuan);}
+// ═════════════ BARIS KR ═════════════
+function krRow(k,mode,last){ // mode: 'top' (perusahaan), 'kid' (anak), 'own' (di halaman orang)
+  var p=prog(k),st=stat(k),kc=mode==='top'?kidsOf(k.id):[],canU=canEdit(k),o=mem(k.ownerId);
+  var sub='';
+  if(mode==='top'&&kc.length)sub=kc.length+' KR anggota menopang';
+  if(mode==='top'&&!kc.length)sub='Belum ada KR anggota yang menopang';
+  if(mode==='own'&&k.parentId){var pk=krById(k.parentId);if(pk&&pk.status==='Aktif')sub='Menopang: '+esc(pk.teks);}
+  if(mode==='own'&&!k.parentId)sub='Belum menopang KR perusahaan';
+  if(k.updAt&&/^\d{4}-\d{2}-\d{2}/.test(k.updAt)){var ub=mem(k.updBy);sub+=(sub?' · ':'')+'diisi '+dLabel(k.updAt.slice(0,10))+(ub?' oleh '+esc(ub.nama):'');}
+  var ownerBtn=k.level==='PERUSAHAAN'?'<span class="own"><span class="av" style="width:26px;height:26px;font-size:12px;background:var(--m)">◎</span><span>Perusahaan</span></span>':o?'<button class="own" onclick="goMember(\''+o.id+'\')">'+avatar(o.id,26)+'<span>'+esc(o.nama)+(o.status!=='Aktif'?' (arsip)':'')+'</span></button>':'<span class="mut sm">—</span>';
+  var lbl=statLabel(k);
+  return '<div class="r'+(mode==='kid'?' kid'+(last?' last':''):'')+'" data-kr="'+k.id+'">'+
+    '<span class="c">'+(kc.length?'<button class="chev" aria-label="Buka atau tutup KR anggota" onclick="tg(\''+k.id+'\')">'+(S.open[k.id]?'▾':'▸')+'</button>':'')+'</span>'+
+    '<span class="s sq st-'+st+'">'+STAT[st][1]+'</span>'+
+    '<div class="t"><b>'+esc(k.teks)+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</div>'+
+    '<div class="o">'+(mode==='kid'?'':'')+ownerBtn+'</div>'+
+    '<div class="v" title="'+esc(fmtN(k.nilai==null?0:k.nilai)+' / '+fmtN(k.target)+' '+k.satuan)+'"><b>'+fmtV(k.nilai,k.satuan)+'</b> / '+tgtTxt(k)+'</div>'+
+    '<div class="b"><div class="bar"><i style="width:'+(p==null?0:Math.round(p*100))+'%"></i></div></div>'+
+    '<div class="p">'+(p==null?'—':Math.round(p*100)+'%')+'</div>'+
+    '<div class="x"><span class="chip st-'+st+'">'+lbl+'</span>'+(canU?'<button class="upd" onclick="openUpd(\''+k.id+'\')">Update</button>':'')+'</div>'+
+  '</div>';
+}
+function rowHead(){return '<div class="rh hd"><span></span><span></span><span>Key Result</span><span>Pemilik</span><span>Nilai / Target</span><span>Progres</span><span>%</span><span>Status</span></div>';}
+function legend(){return '<div class="legend"><span><b style="color:var(--ok)">✓ Aman</b> — capaian sejalan atau lebih cepat dari waktu berjalan</span><span><b style="color:var(--warn)">! Waspada</b> — 70–99% dari yang seharusnya</span><span><b style="color:var(--bad)">✕ Tertinggal</b> — di bawah 70%</span><span><b style="color:var(--na)">– Belum diisi</b> — pemilik belum mengisi nilai</span></div>';}
+function tg(id){S.open[id]=!S.open[id];render();}
+function goMember(id){S.pm=id;goTab('or');}
+function ring(p,col){return '<div class="ring" style="background:conic-gradient('+(col||'var(--m)')+' '+((p||0)*360)+'deg,var(--tr) 0)"><b></b></div>';}
+function periodLabel(){var p=D.periode;if(!p||!p.mulai||!p.selesai)return 'Periode belum diatur';return dLabel(p.mulai)+' – '+dLabel(p.selesai);}
+function goPlans(){goTab('pl');}
+
+// ═════════════ OVERVIEW ═════════════
+function vOv(){
+  var co=actKrs('PERUSAHAAN'),all=actKrs(),f=perF(),a=avg(co);
+  var withVal=co.filter(function(k){return prog(k)!=null;}),ok=co.filter(function(k){return stat(k)==='ok';}).length;
+  var empty=all.filter(function(k){return k.nilai==null;}).length;
+  var fl='Periode belum diatur';
+  if(f!=null){var tot=dDiff(D.periode.selesai,D.periode.mulai),d=clamp(dDiff(today(),D.periode.mulai),0,tot);fl='Hari ke '+d+' dari '+tot;}
+  var h='<div class="vhead"><div class="t">Overview</div><div class="s">'+esc(periodLabel())+' · semua orang bisa melihat kontribusi dan capaian timnya</div></div>';
+  h+='<div class="metrics">'+
+    '<div class="mc">'+ring(a)+'<div><div class="v">'+(a==null?'—':Math.round(a*100)+'%')+'</div><div class="l">Capaian OKR perusahaan</div></div></div>'+
+    '<div class="mc">'+ring(co.length?ok/co.length:0,'var(--ok)')+'<div><div class="v">'+ok+' / '+co.length+'</div><div class="l">KR perusahaan berstatus aman</div></div></div>'+
+    '<div class="mc">'+ring(f,'#DFA11A')+'<div><div class="v">'+(f==null?'—':Math.round(f*100)+'%')+'</div><div class="l">'+fl+'</div></div></div>'+
+    '<div class="mc">'+ring(all.length?1-empty/all.length:0,'#5C6068')+'<div><div class="v">'+empty+'</div><div class="l">KR belum ada nilai (dari '+all.length+')</div></div></div>'+
+  '</div>';
+  if(!all.length&&!objOf('')){
+    h+='<div class="card pad" style="text-align:center;padding:40px 20px"><div class="pill" style="margin:0 auto 12px;width:44px;height:44px;font-size:20px">◎</div><b style="font-size:17px">OKR belum diisi</b><div class="mut sm" style="margin:6px 0 16px">Manager mengisi Objective dan Key Result perusahaan di tab Plans, lalu KR tiap anggota.</div>'+(writable()?'<button class="btn" onclick="goPlans()">'+(isMgr()?'Buka Plans':'Buka Plans (PIN Manager)')+'</button>':'')+'</div>';
+    return h;
+  }
+  h+='<div class="card"><div class="obj co"><span class="pill">◎</span><div><div class="hd">Objective perusahaan</div><b>'+(objOf('')?esc(objOf('')):'<span style="opacity:.75;font-weight:600">Belum diisi</span>')+'</b></div></div>';
+  if(co.length){h+=rowHead();co.forEach(function(k){h+=krRow(k,'top');if(S.open[k.id])kidsOf(k.id).forEach(function(c,i,arr){h+=krRow(c,'kid',i===arr.length-1);});});h+=legend();}
+  else h+='<div class="pad mut sm" style="border-top:1px solid var(--ln)">Belum ada Key Result perusahaan.</div>';
+  h+='</div>';
+  var orph=actKrs('ANGGOTA').filter(function(k){var pk=k.parentId&&krById(k.parentId);return !(pk&&pk.status==='Aktif');});
+  if(orph.length){
+    h+='<div class="card"><div class="obj"><span class="pill" style="background:var(--warn-l);color:var(--warn)">!</span><div><div class="hd">Belum menopang KR perusahaan</div><b style="font-size:15px">'+orph.length+' KR anggota tanpa induk</b></div></div>'+rowHead();
+    orph.forEach(function(k){h+=krRow(k,'own');});
+    h+='</div>';
+  }
+  return h;
+}
+
+// ═════════════ ORANG ═════════════
+function vOrang(){
+  var ms=actMembers();if(!ms.length)return '<div class="spin">Belum ada anggota.</div>';
+  var cur=mem(S.pm);if(!cur||cur.status!=='Aktif'){S.pm=(mem(S.who)&&mem(S.who).status==='Aktif')?S.who:ms[0].id;cur=mem(S.pm);}
+  var krs=actKrs('ANGGOTA').filter(function(k){return k.ownerId===cur.id;}),a=avg(krs),w=weekStart();
+  var h='<div class="vhead"><div class="t">Orang</div><div class="s">Kontribusi dan performa tiap anggota tim</div></div>';
+  h+='<div class="ptabs" role="tablist">'+ms.map(function(m){return '<button role="tab" class="'+(m.id===cur.id?'on':'')+'" onclick="goMember(\''+m.id+'\')">'+esc(m.nama)+'</button>';}).join('')+'</div>';
+  h+='<div class="card"><div class="obj">'+avatar(cur.id,44)+'<div style="min-width:0"><b style="font-size:18px">'+esc(cur.nama)+'</b><div class="mut sm">'+esc(cur.posisi||'—')+'</div></div><div class="sp" style="text-align:right"><div style="font-size:24px;font-weight:800">'+(a==null?'—':Math.round(a*100)+'%')+'</div><div class="mut sm">capaian rata-rata</div></div></div>';
+  h+='<div style="padding:0 16px 14px"><div class="hd">Objective</div><div style="font-weight:700;font-size:15px;margin-top:3px">'+(objOf(cur.id)?esc(objOf(cur.id)):'<span class="mut" style="font-weight:500">Belum diisi'+(isMgr()?' (isi di Plans)':'')+'</span>')+'</div></div>';
+  if(krs.length){h+=rowHead();krs.forEach(function(k){h+=krRow(k,'own');});}
+  else h+='<div class="pad mut sm" style="border-top:1px solid var(--ln)">Belum ada Key Result untuk '+esc(cur.nama)+'.</div>';
+  h+='</div>';
+  // catatan mingguan
+  var mine=D.catatan.filter(function(c){return c.memberId===cur.id;}).sort(function(x,y){return x.week<y.week?1:-1;});
+  var thisW=mine.filter(function(c){return c.week===w;})[0];
+  h+='<div class="card pad"><div class="hd">Catatan minggu ini · mulai '+dLabel(w)+'</div>';
+  if(cur.id===S.who&&writable()){
+    var dr=ciDraftGet(w),hb=dr?dr.b:(thisW?thisW.hambatan:''),tk=dr?dr.t:(thisW?thisW.tindakan:'');
+    h+='<div style="margin-top:10px"><label class="lbl" for="hb">Hambatan (boleh kosong)</label>'+taBox('hb',2000,hb)+'<label class="lbl" for="tk">Tindakan berikutnya (wajib)</label>'+taBox('tk',2000,tk)+
+      (dr?'<div class="sm mut" style="margin-bottom:8px">Draf dipulihkan dari HP ini, belum tersimpan di Sheet.</div>':'')+
+      '<button class="btn" id="cbtn" onclick="saveCatatan()">'+(thisW?'Perbarui catatan':'Simpan catatan')+'</button></div>';
+  } else if(thisW){
+    h+='<div style="margin-top:10px">'+catItem(thisW,true)+'</div>';
+  } else h+='<div class="mut sm" style="margin-top:8px">'+esc(cur.nama)+' belum mengisi catatan minggu ini.</div>';
+  h+='</div>';
+  var old=mine.filter(function(c){return c.week!==w;}).slice(0,6);
+  if(old.length){h+='<div class="card pad"><div class="hd" style="margin-bottom:6px">Catatan minggu-minggu sebelumnya</div>'+old.map(function(c){return catItem(c);}).join('')+'</div>';}
+  return h;
+}
+function catItem(c,noTitle){
+  return '<div style="padding:10px 0;border-top:'+(noTitle?'none':'1px solid var(--ln)')+'">'+(noTitle?'':'<b class="sm">Minggu '+dLabel(c.week)+'</b>')+
+    (c.hambatan?'<div class="sm" style="margin-top:5px;white-space:pre-wrap"><b>Hambatan:</b> '+esc(c.hambatan)+'</div>':'')+
+    '<div class="sm" style="margin-top:3px;white-space:pre-wrap"><b>Tindakan:</b> '+esc(c.tindakan)+'</div></div>';
+}
+function saveCatatan(){
+  var w=weekStart(),t=$('tk').value.trim();
+  if(!t){toast('Tindakan berikutnya wajib diisi',true);return;}
+  var b=$('cbtn');b.disabled=true;S.busy=true;
+  act({action:'catatan',week:w,hambatan:$('hb').value.trim(),tindakan:t}).then(function(){
+    ciDraftClear(w);S.busy=false;toast('Catatan tersimpan');return reload();
+  }).catch(function(e){S.busy=false;toast(String(e.message||e),true);var x=$('cbtn');if(x)x.disabled=false;});
+}
+
+// ═════════════ UPDATE NILAI ═════════════
+function openUpd(id){
+  var k=krById(id);if(!k||!canEdit(k))return;S.ukr=id;
+  showModal('<div style="font-size:12px" class="hd">Update nilai</div><div style="font-weight:800;font-size:16px;line-height:1.35;margin:4px 0 4px">'+esc(k.teks)+'</div>'+
+    (k.level==='PERUSAHAAN'?'<div class="sm" style="margin-bottom:6px;color:var(--m);font-weight:700">KR Perusahaan · hanya Manager yang mengisi</div>':'')+'<div class="mut sm" style="margin-bottom:12px">Nilai sekarang: <b style="color:var(--ink)">'+fmtV(k.nilai,k.satuan)+'</b> · Target: <b style="color:var(--ink)">'+tgtTxt(k)+'</b>'+(k.awal?' · Awal: '+fmtV(k.awal,k.satuan):'')+'</div>'+
+    '<label class="lbl" for="uv">Nilai terbaru ('+esc(k.satuan)+') — angka penuh, mis. 1500000 atau 12,5</label>'+
+    '<input class="inp bigin" id="uv" inputmode="decimal" autocomplete="off" value="'+esc(numStr(k.nilai))+'" oninput="updPrev()">'+
+    '<div id="uprev" style="margin:10px 0 12px;min-height:24px"></div>'+
+    '<label class="lbl" for="un">Catatan (boleh kosong)</label><input class="inp" id="un" maxlength="300" placeholder="mis. closing 3 order hari ini">'+
+    '<div class="row" style="margin-top:16px"><button class="btn g" onclick="closeM()">Batal</button><button class="btn sp" id="usave" onclick="saveUpd()" style="flex:1">Simpan nilai</button></div>');
+  updPrev();setTimeout(function(){var e=$('uv');if(e){e.focus();e.select();}},60);
+}
+function updPrev(){
+  var k=krById(S.ukr);if(!k)return;var v=parseNum($('uv').value),el=$('uprev'),b=$('usave');
+  if(v==null){el.innerHTML=$('uv').value.trim()===''?'<span class="mut sm">Isi angka nilai terbaru.</span>':'<span class="chip st-bad">Bukan angka yang valid</span>';b.disabled=true;return;}
+  b.disabled=false;
+  var t={nilai:v,awal:k.awal,target:k.target,satuan:k.satuan},p=prog(t),st=stat(t);
+  el.innerHTML='<span class="chip st-'+st+'"><b>'+STAT[st][1]+'</b> '+(st==='na'?'Atur periode':STAT[st][0])+'</span> <b style="margin-left:6px">'+Math.round(p*100)+'%</b> <span class="mut sm">dari target '+tgtTxt(k)+'</span>';
+}
+function saveUpd(){
+  var k=krById(S.ukr),v=parseNum($('uv').value);if(!k||v==null)return;
+  var b=$('usave');b.disabled=true;b.textContent='Menyimpan…';S.busy=true;
+  act({action:'krvalue',krId:k.id,nilai:v,note:($('un').value||'').trim()}).then(function(){
+    S.busy=false;closeM();toast('Nilai tersimpan');return reload();
+  }).catch(function(e){S.busy=false;toast(String(e.message||e),true);var x=$('usave');if(x){x.disabled=false;x.textContent='Simpan nilai';}});
+}
+// ═════════════ PLANS (Manager) ═════════════
+function cp(k){return {id:k.id,teks:k.teks,awal:numStr(k.awal),target:numStr(k.target),satuan:k.satuan,parentId:k.parentId||'',ownerId:k.ownerId,del:false,oth:PRESETS.indexOf(k.satuan)<0,dir:isDown(k)?'down':'up'};}
+function planInit(){
+  P={dirty:false,sel:'co',per:{mulai:D.periode.mulai||'',selesai:D.periode.selesai||''},blocks:{}};
+  P.blocks.co={teks:objOf(''),krs:actKrs('PERUSAHAAN').map(cp)};
+  actMembers().forEach(function(m){P.blocks[m.id]={teks:objOf(m.id),krs:actKrs('ANGGOTA').filter(function(k){return k.ownerId===m.id;}).map(cp)};});
+}
+function planSync(){
+  if(!P||!P.dirty){var sel=P?P.sel:'co';planInit();if(P.blocks[sel])P.sel=sel;return;}
+  actMembers().forEach(function(m){if(!P.blocks[m.id])P.blocks[m.id]={teks:'',krs:[]};});
+  Object.keys(P.blocks).forEach(function(b){if(b!=='co'&&!(mem(b)&&mem(b).status==='Aktif'))delete P.blocks[b];});
+  if(!P.blocks[P.sel])P.sel='co';
+}
+function pDirty(){P.dirty=true;var e=$('dirtybar');if(e)e.style.display='flex';}
+function pper(f,v){P.per[f]=v;pDirty();}
+function pobj(b,v){P.blocks[b].teks=v;pDirty();}
+function pk(b,i,f,v){P.blocks[b].krs[i][f]=v;pDirty();}
+function pks(b,i,f,v){ // perubahan yang mengubah struktur tampilan
+  var k=P.blocks[b].krs[i];
+  if(f==='satuan'){if(v==='__o'){k.oth=true;k.satuan='';}else{k.oth=false;k.satuan=v;}}
+  else k[f]=v;
+  pDirty();render();
+}
+function psel(b){P.sel=b;render();}
+function padd(b){
+  var k={id:'new_'+uid('k'),teks:'',awal:'',target:'',satuan:'',parentId:'',ownerId:b==='co'?'':b,del:false,oth:false,dir:'up'};
+  P.blocks[b].krs.push(k);pDirty();render();
+  setTimeout(function(){var a=document.querySelectorAll('[data-kt]');if(a.length)a[a.length-1].focus();},40);
+}
+function pdel(b,i){
+  var k=P.blocks[b].krs[i];
+  if(/^new_/.test(k.id)){P.blocks[b].krs.splice(i,1);}
+  else k.del=!k.del;
+  if(b==='co'&&(k.del||/^new_/.test(k.id))){
+    var n=0;Object.keys(P.blocks).forEach(function(x){P.blocks[x].krs.forEach(function(c){if(c.parentId===k.id){c.parentId='';n++;}});});
+    if(n)toast(n+' KR anggota dilepas dari KR perusahaan ini');
+  }
+  pDirty();render();
+}
+function blockIncomplete(b){var x=P.blocks[b];return !x.teks.trim()||!x.krs.filter(function(k){return !k.del;}).length;}
+function dirHint(k){
+  if(k.dir==='down'){var a=String(k.awal).trim()===''?null:parseNum(k.awal),t=parseNum(k.target);
+    if(a==null||(t!=null&&a<=t))return '<div class="dh">Nilai awal wajib diisi (angka sebelum KR dimulai) dan harus lebih besar dari target. Contoh: churn awal 19%, target 3%.</div>';
+    return '';}
+  var old=/^new_/.test(k.id)?null:krById(k.id),tg=parseNum(k.target);
+  if(old&&old.nilai!=null&&String(k.awal).trim()===''&&tg!=null&&old.nilai>tg)return '<div class="dh warn">Nilai sekarang ('+fmtV(old.nilai,old.satuan)+') sudah di atas target dan Nilai awal kosong, jadi KR ini dihitung TERCAPAI. Kalau sebenarnya makin kecil makin baik, pilih ↓ dan isi Nilai awal.</div>';
+  return '';
+}
+function pkRow(b,i,k){
+  var co=b==='co',sv=(k.oth||(k.satuan&&PRESETS.indexOf(k.satuan)<0))?'__o':(k.satuan||'');
+  var ms=actMembers(),cos=P.blocks.co.krs.filter(function(c){return !c.del;});
+  var extra;
+  if(co)extra='<label class="lbl">Pemilik KR</label><div class="inp" style="display:flex;align-items:center;gap:8px;background:var(--mx)"><span class="av" style="width:22px;height:22px;font-size:11px;background:var(--m)">◎</span>Perusahaan <span class="mut sm" style="font-weight:500">· nilai diisi Manager</span></div>';
+  else extra='<label class="lbl">Menopang KR perusahaan</label><select class="sel" onchange="pks(\''+b+'\','+i+',\'parentId\',this.value)"><option value="">— belum menopang —</option>'+cos.map(function(c,j){return '<option value="'+c.id+'"'+(c.id===k.parentId?' selected':'')+'>'+esc(c.teks.trim()?c.teks.slice(0,70):'(KR baru #'+(j+1)+')')+'</option>';}).join('')+'</select>';
+  var dis=k.del?' style="opacity:.45"':'';
+  return '<div class="pk"'+dis+'>'+
+    '<div class="f f-t"><label class="lbl">Key Result</label><input class="inp" data-kt maxlength="140" placeholder="mis. Total penjualan online" value="'+esc(k.teks)+'" oninput="pk(\''+b+'\','+i+',\'teks\',this.value)"'+(k.del?' disabled':'')+'></div>'+
+    '<div class="f"><label class="lbl">Nilai awal</label><input class="inp" inputmode="decimal" placeholder="'+(k.dir==='down'?'wajib':'0')+'" value="'+esc(k.awal)+'" oninput="pk(\''+b+'\','+i+',\'awal\',this.value)"'+(k.del?' disabled':'')+'></div>'+
+    '<div class="f"><label class="lbl">Target</label><input class="inp" inputmode="decimal" placeholder="angka" value="'+esc(k.target)+'" oninput="pk(\''+b+'\','+i+',\'target\',this.value)"'+(k.del?' disabled':'')+'></div>'+
+    '<div class="f"><label class="lbl">Satuan</label><select class="sel" onchange="pks(\''+b+'\','+i+',\'satuan\',this.value)"'+(k.del?' disabled':'')+'><option value="">Pilih…</option>'+PRESETS.map(function(u){return '<option'+(sv===u?' selected':'')+'>'+u+'</option>';}).join('')+'<option value="__o"'+(sv==='__o'?' selected':'')+'>Lainnya (ketik)</option></select>'+
+      (sv==='__o'?'<input class="inp" style="margin-top:6px" maxlength="20" placeholder="ketik satuan" value="'+esc(k.satuan)+'" oninput="pk(\''+b+'\','+i+',\'satuan\',this.value)"'+(k.del?' disabled':'')+'>':'')+'</div>'+
+    '<div class="f f-x"'+(k.del?' style="pointer-events:none"':'')+'>'+extra+'</div>'+
+    '<button class="ico" title="'+(k.del?'Batalkan hapus':'Hapus KR')+'" aria-label="'+(k.del?'Batalkan hapus KR':'Hapus KR')+'" onclick="pdel(\''+b+'\','+i+')">'+(k.del?'↺':'🗑')+'</button>'+
+    '<div class="f f-d"'+(k.del?' style="pointer-events:none"':'')+'><div class="seg" role="group" aria-label="Arah target"><button type="button" class="'+(k.dir==='down'?'':'on')+'" onclick="pks(\''+b+'\','+i+',\'dir\',\'up\')">↑ Makin besar makin baik</button><button type="button" class="'+(k.dir==='down'?'on':'')+'" onclick="pks(\''+b+'\','+i+',\'dir\',\'down\')">↓ Makin kecil makin baik</button></div>'+dirHint(k)+'</div>'+
+  '</div>';
+}
+function vPlans(){
+  if(!isMgr())return vLock('Plans');
+  if(!writable())return '<div class="vhead"><div class="t">Plans</div></div><div class="ro">OKR ini berstatus <b>'+esc(D.okr.status)+'</b> dan hanya bisa dibaca. Aktifkan lagi di tab Pengaturan kalau perlu mengubah Plans.</div>';
+  planSync();
+  var ms=actMembers(),b=P.sel,blk=P.blocks[b],isCo=b==='co',cur=mem(b);
+  var h='<div class="vhead"><div class="t">Plans</div><div class="s">Hanya Manager yang bisa mengisi · KR Perusahaan nilainya diisi Manager, KR Manager sendiri ada di tab namanya · simpan lewat “Simpan semua”</div></div>';
+  h+='<div class="card pad"><div class="hd" style="margin-bottom:8px">Periode OKR <span class="req">*</span></div><div class="grid2" style="max-width:520px"><div><label class="lbl" for="pm1">Mulai</label><input class="inp" type="date" id="pm1" value="'+esc(P.per.mulai)+'" oninput="pper(\'mulai\',this.value)"></div><div><label class="lbl" for="pm2">Selesai</label><input class="inp" type="date" id="pm2" value="'+esc(P.per.selesai)+'" oninput="pper(\'selesai\',this.value)"></div></div><div class="mut sm" style="margin-top:8px">Periode wajib. Dipakai untuk menilai KR “Aman / Waspada / Tertinggal”, dan Review Bulan dan 3 Bulan dihitung dari tanggal mulai ini.</div></div>';
+  h+='<div class="ptabs">'+['co'].concat(ms.map(function(m){return m.id;})).map(function(x){return '<button class="'+(x===b?'on':'')+'" onclick="psel(\''+x+'\')">'+(x==='co'?'Perusahaan':esc(mem(x).nama))+(blockIncomplete(x)?'<i title="Belum lengkap"></i>':'')+'</button>';}).join('')+'</div>';
+  h+='<div class="card"><div class="obj">'+(isCo?'<span class="pill">◎</span>':avatar(b,40))+'<div style="flex:1;min-width:0"><div class="hd">'+(isCo?'Objective perusahaan':'Objective '+esc(cur.nama)+' · '+esc(cur.posisi||'—'))+'</div>'+
+    '<input class="inp" style="margin-top:6px;font-size:15px;font-weight:700" id="pobj" maxlength="200" placeholder="'+(isCo?'mis. Jadi toko baja ringan langganan tukang se-Ngawi':'Tujuan '+esc(cur.nama)+' yang menopang tujuan perusahaan')+'" value="'+esc(blk.teks)+'" oninput="pobj(\''+b+'\',this.value)"></div></div>';
+  h+='<div style="padding:0 16px"><div class="hd" style="padding-top:4px">Key Result · setiap KR wajib punya target angka dan satuan</div>';
+  if(!blk.krs.length)h+='<div class="mut sm" style="padding:14px 0">Belum ada Key Result.</div>';
+  blk.krs.forEach(function(k,i){h+=pkRow(b,i,k);});
+  h+='<div style="padding:10px 0 16px"><button class="btn o sm2" onclick="padd(\''+b+'\')">+ Tambah Key Result</button></div></div></div>';
+  h+='<div class="sticky"><div id="dirtybar" class="note warn" style="display:'+(P.dirty?'flex':'none')+';align-items:center;margin:0;box-shadow:0 6px 24px rgba(0,0,0,.12)"><span>Ada perubahan yang belum disimpan.</span><button class="btn sm2 sp" id="psave" onclick="savePlans()">Simpan semua</button></div></div>';
+  return h;
+}
+function savePlans(){
+  var objs=[{memberId:'',teks:P.blocks.co.teks.trim()}],krs=[],err='',order=0;
+  actMembers().forEach(function(m){objs.push({memberId:m.id,teks:(P.blocks[m.id]||{teks:''}).teks.trim()});});
+  Object.keys(P.blocks).forEach(function(b){
+    P.blocks[b].krs.forEach(function(k,i){
+      if(k.del||err)return;
+      var nm='"'+(k.teks.trim().slice(0,30)||'KR tanpa judul')+'" ('+(b==='co'?'Perusahaan':mem(b).nama)+')';
+      if(!k.teks.trim()){err='Ada Key Result yang judulnya masih kosong ('+(b==='co'?'Perusahaan':mem(b).nama)+')';return;}
+      var tg=parseNum(k.target);if(tg==null){err=nm+': target harus berupa angka';return;}
+      var aw=k.awal.trim()===''?'':parseNum(k.awal);if(aw===null){err=nm+': nilai awal harus angka atau kosong';return;}
+      if((aw===''?0:aw)===tg){err=nm+': target tidak boleh sama dengan nilai awal';return;}
+      if(k.dir==='down'){
+        if(aw===''){err=nm+': KR "makin kecil makin baik" wajib punya nilai awal';return;}
+        if(aw<=tg){err=nm+': pada "makin kecil makin baik", nilai awal harus lebih besar dari target';return;}
+      }else{
+        if(aw!==''&&aw>tg){err=nm+': nilai awal lebih besar dari target. Pilih arah "↓ Makin kecil makin baik" kalau memang targetnya turun';return;}
+        if(aw===''&&tg<0){err=nm+': target di bawah 0 berarti arahnya turun. Pilih "↓ Makin kecil makin baik" dan isi nilai awal';return;}
+      }
+      if(!k.satuan.trim()){err=nm+': satuan belum dipilih';return;}
+      krs.push({id:k.id,level:b==='co'?'PERUSAHAAN':'ANGGOTA',ownerId:b==='co'?'':b,teks:k.teks.trim(),awal:aw,target:tg,satuan:k.satuan.trim(),parentId:b==='co'?'':k.parentId,urutan:++order});
+    });
+  });
+  if(err){toast(err,true);return;}
+  if(!P.per.mulai||!P.per.selesai){toast('Periode OKR wajib diisi (tanggal mulai dan selesai)',true);return;}
+  if(P.per.selesai<=P.per.mulai){toast('Tanggal selesai harus setelah tanggal mulai',true);return;}
+  var per={mulai:P.per.mulai,selesai:P.per.selesai};
+  var dels=[];Object.keys(P.blocks).forEach(function(b){P.blocks[b].krs.forEach(function(k){if(k.del&&!/^new_/.test(k.id))dels.push(k.id);});});
+  var bt=$('psave');bt.disabled=true;bt.textContent='Menyimpan…';S.busy=true;
+  act({action:'plans',periode:per,objectives:objs,krs:krs}).then(function(){
+    return dels.reduce(function(pr,id){return pr.then(function(){return act({action:'krarchive',id:id,archive:true});});},Promise.resolve());
+  }).then(function(){P=null;S.busy=false;toast('Plans tersimpan');return reload();})
+  .catch(function(e){S.busy=false;toast(String(e.message||e),true);var x=$('psave');if(x){x.disabled=false;x.textContent='Simpan semua';}});
+}
+
+// ═════════════ REVIEW: Pekan | Bulan | 3 Bulan ═════════════
+var RVC=null;
+function rvCtx(){
+  var per=D.periode,list=slices(S.sc);if(!list.length)return null;
+  var t=today(),cur=0,i;for(i=0;i<list.length;i++)if(list[i].s<=t)cur=i;
+  var idx=S.ri==null?cur:clamp(S.ri,0,cur);
+  var lastD=t>per.selesai?per.selesai:t;if(lastD<per.mulai)lastD=per.mulai;
+  var sl=list[idx],E=sl.e<lastD?sl.e:lastD;
+  return {list:list,idx:idx,cur:cur,sl:sl,E:E,lastD:lastD};
+}
+function rvGo(d){var c=rvCtx();if(!c)return;var i=clamp(c.idx+d,0,c.cur);S.ri=i>=c.cur?null:i;render();}
+function rvScale(x){if(SC[x]){S.sc=x;S.ri=null;render();}}
+function avgTier(ps){
+  var v=ps.filter(function(p){return p.st!=='na';});if(!v.length)return null;
+  var m=v.reduce(function(a,p){return a+p.p;},0)/v.length,f=v[0].f;
+  return {st:tierOf(m,f),p:m,f:f,r:m/Math.max(f,0.1),n:v.length};
+}
+function pairTxt(a,b,sat,dn){ // "160 / 140 Chat" (satuan sekali) atau "Rp 260 jt / Rp 233 jt"
+  a=Math.round(a);b=Math.round(b);
+  if(sat==='Rp'||sat==='%')return '<b>'+fmtR(a,sat)+'</b> / '+(dn?'≤ ':'')+fmtR(b,sat);
+  return '<b>'+a.toLocaleString('id-ID')+'</b> / '+(dn?'≤ ':'')+b.toLocaleString('id-ID')+' '+esc(sat);
+}
+function rvRow(k,pc,needHint,idx){
+  var isCo=k.level==='PERUSAHAAN',om=isCo?null:mem(k.ownerId),o=isCo?'Perusahaan':(om?om.nama:'—'),dn=isDown(k),cc=pc.st==='done'?'ok':pc.st==='pre'?'na':pc.st;
+  var av=isCo?'<span class="av" style="width:28px;height:28px;font-size:12px;background:var(--m)">◎</span>':(om?avatar(om.id,28):'');
+  var chip='<span class="chip st-'+cc+'">'+RV[pc.st][1]+' '+RV[pc.st][0]+'</span>';
+  var own=function(w){return '<div class="rvr-o">'+av+'<div><span class="rvo-n">'+esc(o)+'</span>'+(dn?'<span class="dirtag"> · <b>↓ makin kecil makin baik</b></span>':'')+(w?'<span class="rvd-w">'+w+'</span>':'')+'</div></div>';};
+  var n=SC[S.sc].n,un=SC[S.sc].un,cur=RVC.idx===RVC.cur,inT=cur?n+' ini':n+' tsb.',num='<span class="rvr-n">'+((idx||0)+1)+'</span>';
+  if(pc.st==='na'){
+    return '<div class="rvr rvr-na"><div class="rvr-t">'+num+'<div><b>'+esc(k.teks)+'</b></div></div>'+chip+own('')+
+      '<div class="rvr-bw"><div class="rvr-m">'+(pc.why==='periode'?'periode belum diatur':'belum ada nilai sampai akhir '+n)+'</div></div></div>';
+  }
+  if(pc.pre){
+    var ms=dLabel(D.periode.mulai),hp='<div class="rvr"><div class="rvr-t">'+num+'<div><b>'+esc(k.teks)+'</b><span class="rvd-v"><b>'+fmtR(pc.vE,k.satuan)+'</b> / '+tgtR(k)+' <i>target periode</i></span></div></div>'+chip+own('periode mulai '+ms)+
+      '<div class="rvr-bw"><div class="rvb rvb-pre"><i style="width:'+Math.round(pc.p*100)+'%"></i></div><div class="rvd-p"><b>'+Math.round(pc.p*100)+'%</b><span>mulai '+ms+'</span></div></div>'+
+      '<div class="rvn"><div><small>Sekarang</small><b>'+fmtR(pc.vE,k.satuan)+'</b><small>'+Math.round(pc.p*100)+'% menuju '+tgtR(k)+'</small></div><div><small>Target periode</small><b>'+tgtR(k)+'</b><small>s/d '+dLabel(D.periode.selesai)+'</small></div><div><small>Periode mulai</small><b>'+ms+'</b><small>target '+n+' dihitung sejak itu</small></div></div>'+
+      '<div class="rvr-m">Target '+n+' baru dihitung setelah periode mulai.</div>';
+    if(pc.worse)hp+='<div class="rvr-f bad">Memburuk: nilai sekarang lebih jelek dari nilai awal ('+fmtR(pc.aw,k.satuan)+').</div>';
+    return hp+'</div>';
+  }
+  var ap=Math.abs(pc.ahead),pas=ap<=Math.abs(k.target-pc.aw)*0.005,tiny=!pas&&Math.round(ap)===0;   // tiny: selisih < 1 satuan, tidak ditulis "0"
+  var sel=pas?'Pas rencana':tiny?(pc.ahead>0?'Sedikit di depan':'Sedikit di belakang'):(pc.ahead>0?'+':'−')+fmtR(ap,k.satuan);
+  var selc=pas||pc.ahead>0?'sg':(pc.st==='warn'?'sw':'sb'),selt=pas?'sesuai ritme':tiny?'selisih kurang dari 1 '+(k.satuan==='%'?'poin':esc(k.satuan)):pc.ahead>0?'lebih cepat dari rencana':'lebih lambat dari rencana';
+  var dl=pas?'sesuai ritme':tiny?(pc.ahead>0?'↑ sedikit lebih cepat':'↓ sedikit lebih lambat'):(pc.ahead>0?'↑ lebih cepat ':'↓ lebih lambat ')+fmtR(ap,k.satuan);
+  var r=Math.abs(pc.req),wk=pc.upd?inT+' '+mvTxt(pc.gain,k.satuan):'belum update '+inT;
+  var m=[];
+  if(pc.upd)m.push(inT+' <b>'+mvTxt(pc.gain,k.satuan)+'</b>'+(r>0?' (ritme rencana '+fmtR(r,k.satuan)+'/'+un+')':''));else m.push('belum update '+inT);
+  if(pc.toWk>0.5)m.push('kurang <b>'+fmtR(pc.toWk,k.satuan)+'</b> lagi ke target '+n);else m.push('target '+n+' sudah terlewati');
+  if(needHint&&pc.need!=null)m.push('sisa periode butuh '+mvTxt(pc.need,k.satuan)+' / '+un);
+  var h='<div class="rvr"><div class="rvr-t">'+num+'<div><b>'+esc(k.teks)+'</b>'+
+      '<span class="rvd-v" title="Hasil sekarang / target yang harus dicapai di akhir '+n+' ini ('+esc(dLabel(pc.we))+')">'+pairTxt(pc.vE,pc.tww,k.satuan,dn)+' <i>target akhir '+n+'</i></span></div></div>'+chip+own(wk)+
+    '<div class="rvr-bw"><div class="rvb rvb-'+pc.st+'" title="Garis = posisi seharusnya sampai hari ini ('+Math.round(pc.f*100)+'% waktu)" role="img" aria-label="Capaian '+Math.round(pc.p*100)+'%, seharusnya '+Math.round(pc.f*100)+'%"><i style="width:'+Math.round(pc.p*100)+'%"></i><u style="left:'+Math.round(pc.f*100)+'%"></u></div>'+
+      '<div class="rvd-p"><b>'+Math.round(pc.p*100)+'%</b><span class="'+selc+'">'+dl+'</span></div></div>'+
+    '<div class="rvn">'+
+      '<div><small>Target akhir '+n+'</small><b>'+(dn?'≤ ':'≥ ')+fmtR(pc.tww,k.satuan)+'</b><small>'+dLabel(pc.we)+'</small></div>'+
+      '<div><small>Sekarang</small><b>'+fmtR(pc.vE,k.satuan)+'</b><small>'+Math.round(pc.p*100)+'% menuju '+tgtR(k)+'</small></div>'+
+      '<div><small>Selisih ritme</small><b class="'+selc+'">'+sel+'</b><small>'+selt+'</small></div>'+
+    '</div>'+
+    '<div class="rvr-m">'+m.join(' · ')+'</div>';
+  var w=krWarn(Object.assign({},k,{nilai:pc.vE}));
+  if(pc.worse)h+='<div class="rvr-f bad">Memburuk: nilai sekarang lebih jelek dari nilai awal ('+fmtR(pc.aw,k.satuan)+').</div>';
+  else if(w==='noawal')h+='<div class="rvr-f warn">Nilai sudah di atas target dan Nilai awal kosong, jadi dihitung tercapai. Kalau KR ini makin kecil makin baik, Manager perlu mengisi Nilai awal di Plans.</div>';
+  return h+'</div>';
+}
+function rvNavLabel(c){
+  var sl=c.sl,n=c.list.length,i=c.idx+1;
+  if(S.sc==='w'){var we=addD(sl.s,6);return {t:(pd(sl.s).getMonth()===pd(we).getMonth()?pd(sl.s).getDate():dShort(sl.s))+' – '+dLabel(we),s:'data sampai '+dLabel(c.E)};}
+  return {t:dShort(sl.s)+(pd(sl.s).getFullYear()!==pd(sl.e).getFullYear()?' '+pd(sl.s).getFullYear():'')+' – '+dLabel(sl.e),s:(S.sc==='m'?'Bulan ke-':'Blok 3 bulan ke-')+i+' dari '+n+' · data sampai '+dLabel(c.E)};
+}
+function vReview(){
+  var per=D.periode;
+  var sc=SC[S.sc],nn=sc.n;
+  var h='<div class="vhead"><div class="t">Review</div><div class="s">Performa KR anggota: on track, kurang, atau over? KR perusahaan dilihat di Overview.</div></div>';
+  if(!per.mulai||!per.selesai){
+    return h+'<div class="card pad" style="text-align:center;padding:36px 20px"><b style="font-size:17px">Periode OKR belum diatur</b><div class="mut sm" style="margin:6px 0 14px">Review butuh tanggal mulai dan selesai untuk menghitung ritme yang seharusnya.</div>'+(writable()?'<button class="btn" onclick="goPlans()">Atur di Plans (PIN Manager)</button>':'')+'</div>';
+  }
+  var c=RVC=rvCtx();
+  if(!c)return h+'<div class="card pad mut sm">Periode tidak valid.</div>';
+  var lab=rvNavLabel(c);
+  h+='<div class="rv-top"><div class="seg scs" role="tablist" aria-label="Skala review" style="margin:0">'+['w','m','q'].map(function(x){return '<button role="tab" class="'+(S.sc===x?'on':'')+'" onclick="rvScale(\''+x+'\')">'+SC[x].lab+'</button>';}).join('')+'</div>'+
+    '<div class="wk"><button aria-label="Sebelumnya" onclick="rvGo(-1)"'+(c.idx<=0?' disabled':'')+'>‹</button><div><b>'+lab.t+'</b><small>'+lab.s+'</small></div><button aria-label="Berikutnya" onclick="rvGo(1)"'+(c.idx>=c.cur?' disabled':'')+'>›</button></div></div>';
+  var all=actKrs('ANGGOTA'),PC={};   // Review hanya KR anggota (turunan). KR perusahaan hanya di Overview.
+  all.forEach(function(k){PC[k.id]=paceOf(k,c.E,c.sl);});
+  if(!all.length)return h+'<div class="card pad mut sm">Belum ada KR anggota. Manager mengisinya di tab Plans.</div>';
+  if(today()<per.mulai){
+    h+='<div class="vb v-na"><div class="big">PERIODE BELUM MULAI</div><div class="sub">Mulai '+dLabel(per.mulai)+'. Sebelum itu target masih sama dengan nilai awal, jadi belum ada KR yang dinilai on track atau tertinggal. Di bawah ini posisi saat ini.</div></div>';
+    return h+'<div class="card"><div class="rvt">Posisi saat ini · '+all.length+'</div>'+all.map(function(k,i){return rvRow(k,PC[k.id],false,i);}).join('')+'</div>';
+  }
+  var cp=avgTier(all.map(function(k){return PC[k.id];}));
+  var att=all.filter(function(k){return PC[k.id].st==='warn'||PC[k.id].st==='bad';}).sort(function(a,b){return PC[a.id].r-PC[b.id].r;});
+  var good=all.filter(function(k){var s=PC[k.id].st;return s==='ok'||s==='over'||s==='done';}).sort(function(a,b){return PC[b.id].r-PC[a.id].r;});
+  var none=all.filter(function(k){return PC[k.id].st==='na';});
+  var VT={over:['OVER','Lebih cepat dari rencana.'],done:['TERCAPAI','KR anggota yang terisi sudah tercapai.'],ok:['ON TRACK','Sesuai rencana.'],warn:['KURANG KENCANG','Agak lambat, ritmenya perlu dinaikkan.'],bad:['JAUH TERTINGGAL','Jauh dari rencana, perlu keputusan'+(c.idx===c.cur?' '+nn+' ini':'')+'.']};
+  var vs=cp?cp.st:'na',cls=vs==='done'?'ok':vs;
+  h+='<div class="vb v-'+cls+'">';
+  if(cp){
+    var line=[VT[vs][1],'Capaian '+Math.round(cp.p*100)+'%, seharusnya '+Math.round(cp.f*100)+'%.'];
+    if(att.length)line.push(att.length+' KR perlu perhatian.');
+    h+='<div class="big">'+VT[vs][0]+'</div><div class="sub">'+line.join(' ')+'</div>';
+  } else h+='<div class="big">BELUM ADA DATA</div><div class="sub">KR anggota belum punya nilai sampai akhir '+nn+' ini.</div>';
+  var filled=all.length-none.length;
+  if(filled<all.length*0.6)h+='<div class="sub" style="margin-top:8px;opacity:.9">Baru '+filled+' dari '+all.length+' KR yang ada nilainya, jadi kesimpulan ini belum bisa dipercaya penuh.</div>';
+  h+='</div>';
+  if(att.length)h+='<div class="card"><div class="rvt" style="color:var(--bad)">Perlu perhatian · '+att.length+'</div>'+att.map(function(k,i){return rvRow(k,PC[k.id],true,i);}).join('')+'</div>';
+  if(good.length)h+='<div class="card"><div class="rvt" style="color:var(--ok)">Berjalan baik · '+good.length+'</div>'+good.map(function(k,i){return rvRow(k,PC[k.id],false,i);}).join('')+'</div>';
+  if(none.length)h+='<div class="card"><div class="rvt">Belum ada nilai · '+none.length+'</div>'+none.map(function(k,i){return rvRow(k,PC[k.id],false,i);}).join('')+'</div>';
+  return h;
+}
+// ═════════════ KUNCI MANAGER ═════════════
+function vLock(what){
+  var h='<div class="lock"><div class="ic">🔒</div><div style="font-size:21px;font-weight:800">'+what+' khusus Manager</div><div class="mut sm" style="margin:6px 0 16px">Masukkan PIN OKR ini untuk membuka. PIN hanya berlaku untuk OKR ini.</div>';
+  if(S.gerr)h+='<div class="note bad" style="text-align:left">'+esc(S.gerr)+'</div>';
+  h+='<div class="card pad" style="text-align:left">'+pinBox('')+'<button class="btn w" id="pinbtn" style="margin-top:14px" onclick="submitPin()">Buka</button></div><div class="mut sm">Lupa PIN? Minta admin mengganti lewat menu Admin di halaman daftar OKR.</div></div>';
+  return h;
+}
+
+// ═════════════ PENGATURAN (Manager) ═════════════
+function vSet(){
+  if(!isMgr())return vLock('Pengaturan');
+  var o=D.okr,act2=D.members.filter(function(m){return m.status==='Aktif';}),arch=D.members.filter(function(m){return m.status!=='Aktif';});
+  var archKr=D.krs.filter(function(k){return k.status!=='Aktif';});
+  var others=LST.okrs.filter(function(x){return x.id!==S.okr;});
+  var h='<div class="vhead"><div class="t">Pengaturan</div><div class="s">Kelola OKR ini, PIN, dan anggota tim · hanya Manager</div></div>';
+  h+='<div class="card pad"><b style="font-size:16px">Info OKR</b><div class="grid2" style="margin-top:12px"><div><label class="lbl" for="sn">Nama OKR</label><input class="inp" id="sn" maxlength="60" value="'+esc(o.nama)+'"></div>'+
+    '<div><label class="lbl" for="sd">Divisi</label><select class="sel" id="sd">'+(LST.divisi.length?LST.divisi:[{id:o.divisi,nama:o.divisi}]).map(function(d){return '<option value="'+esc(d.id)+'"'+(d.id===o.divisi?' selected':'')+'>'+esc(d.nama)+'</option>';}).join('')+'</select></div></div>'+
+    '<div class="row" style="margin-top:12px"><button class="btn sm2" onclick="saveInfo()">Simpan info</button><button class="btn o sm2" onclick="go(\'#/new/'+o.id+'\')">Salin jadi OKR baru</button></div>'+
+    '<div class="hd" style="margin:18px 0 8px">Status OKR</div><div class="stat-line">'+['Aktif','Selesai','Arsip'].map(function(s){return '<button class="stbtn'+(o.status===s?' on':'')+'" onclick="setStatus(\''+s+'\')">'+s+'</button>';}).join('')+'</div>'+
+    '<div class="mut sm" style="margin-top:8px">Selesai dan Arsip membuat OKR hanya bisa dibaca. Tidak ada tombol hapus; data tetap aman dan bisa diaktifkan lagi.</div></div>';
+  h+='<div class="card pad"><b style="font-size:16px">PIN OKR</b><div class="mut sm" style="margin:2px 0 12px">4–8 angka. Hanya berlaku untuk OKR ini.</div><div class="grid2" style="max-width:520px"><div><label class="lbl" for="pn1">PIN baru</label><input class="inp" id="pn1" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></div><div><label class="lbl" for="pn2">Ulangi PIN baru</label><input class="inp" id="pn2" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></div></div><div style="margin-top:12px"><button class="btn sm2" onclick="changePin()">Ganti PIN</button></div></div>';
+  h+='<div class="card"><div class="pad"><b style="font-size:16px">Anggota tim</b><div class="mut sm">Tim ini hanya untuk OKR ini. Nama dipakai untuk memilih identitas (tanpa PIN, kecuali Manager). Anggota yang diarsipkan tidak muncul di pilihan nama, datanya tetap tersimpan.</div></div>';
+  act2.forEach(function(m){
+    h+='<div class="mrow"><div class="who2">'+avatar(m.id,38)+'<div style="flex:1;min-width:0"><label class="lbl" for="mn_'+m.id+'">Nama</label><input class="inp" id="mn_'+m.id+'" maxlength="30" value="'+esc(m.nama)+'"></div></div>'+
+      '<div style="min-width:0"><label class="lbl" for="mp_'+m.id+'">Posisi</label><input class="inp" id="mp_'+m.id+'" maxlength="60" value="'+esc(m.posisi)+'"></div>'+
+      '<div><span class="chip '+(m.akses==='Manager'?'st-ok':'st-na')+'">'+(m.akses==='Manager'?'Manager':'Umum')+'</span></div>'+
+      '<div class="acts"><button class="btn sm2" onclick="saveMem(\''+m.id+'\')">Simpan</button>'+(m.akses==='Manager'?'':'<button class="btn g sm2" onclick="archMem(\''+m.id+'\',true)">Arsipkan</button>')+'</div></div>';
+  });
+  h+='<div class="mrow" style="background:var(--mx)"><div class="who2"><span class="pill">＋</span><div style="flex:1"><label class="lbl" for="nn">Anggota baru · nama</label><input class="inp" id="nn" maxlength="30" placeholder="mis. Budi"></div></div><div><label class="lbl" for="np">Posisi</label><input class="inp" id="np" maxlength="60" placeholder="mis. Admin Marketplace"></div><div></div><div class="acts"><button class="btn sm2" onclick="addMem()">Tambah anggota</button></div></div>';
+  h+='<div class="mrow" style="background:var(--mx)"><div class="who2"><span class="pill">⇩</span><div style="flex:1;min-width:0"><label class="lbl" for="imp">Impor tim dari OKR lain</label><select class="sel" id="imp"><option value="">'+(others.length?'Pilih OKR sumber…':'Belum ada OKR lain')+'</option>'+others.map(function(x){return '<option value="'+x.id+'">'+esc(x.nama)+' · '+esc(divOf(x.divisi).singkat)+'</option>';}).join('')+'</select></div></div><div class="mut sm" style="grid-column:span 2">Menyalin anggota aktif yang namanya belum ada di OKR ini. Objective dan KR tidak ikut.</div><div class="acts"><button class="btn o sm2" onclick="importTeam()"'+(others.length?'':' disabled')+'>Impor</button></div></div></div>';
+  if(arch.length){h+='<div class="card"><div class="pad"><b>Anggota diarsipkan</b></div>'+arch.map(function(m){return '<div class="mrow arch"><div class="who2">'+avatar(m.id,34)+'<div><b>'+esc(m.nama)+'</b><div class="mut sm">'+esc(m.posisi||'—')+'</div></div></div><div></div><div></div><div class="acts"><button class="btn o sm2" onclick="archMem(\''+m.id+'\',false)">Pulihkan</button></div></div>';}).join('')+'</div>';}
+  if(archKr.length){h+='<div class="card"><div class="pad"><b>Key Result diarsipkan</b><div class="mut sm">Disembunyikan dari Overview dan Orang. Pulihkan jika terhapus tidak sengaja.</div></div>'+archKr.map(function(k){var ow=k.level==='PERUSAHAAN'?{nama:'Perusahaan'}:mem(k.ownerId);return '<div class="mrow arch"><div class="who2"><div><b>'+esc(k.teks)+'</b><div class="mut sm">'+(k.level==='PERUSAHAAN'?'Perusahaan':'Anggota')+' · '+esc(ow?ow.nama:'—')+' · target '+tgtTxt(k)+'</div></div></div><div></div><div></div><div class="acts"><button class="btn o sm2" onclick="restoreKr(\''+k.id+'\')">Pulihkan</button></div></div>';}).join('')+'</div>';}
+  h+='<div class="card danger-z pad"><b style="font-size:16px;color:var(--bad)">Reset isi OKR ini</b><div class="sm" style="margin:6px 0 12px">Menghapus <b>permanen</b> semua Objective, Key Result, riwayat nilai, dan catatan mingguan di OKR ini. Nama, periode, PIN, dan anggota tim tetap ada. OKR lain tidak tersentuh. Tidak bisa dibatalkan.</div>'+
+    '<label class="lbl" for="rsin">Ketik RESET untuk membuka tombolnya</label><div class="row" style="max-width:420px"><input class="inp" id="rsin" autocomplete="off" placeholder="RESET" oninput="$(\'rsbtn\').disabled=this.value!==\'RESET\'"><button class="btn danger sm2" id="rsbtn" disabled onclick="doReset()">Hapus isi</button></div></div>';
+  return h;
+}
+function mutate(body,okMsg){S.busy=true;return act(body).then(function(){S.busy=false;toast(okMsg);if(P&&!P.dirty)P=null;return reload();}).catch(function(e){S.busy=false;toast(String(e.message||e),true);});}
+function saveInfo(){mutate({action:'okr_update',nama:$('sn').value,divisi:$('sd').value},'Info OKR tersimpan').then(function(){loadList();});}
+function setStatus(s){
+  if(D.okr.status===s)return;
+  if(s!=='Aktif'&&!confirm('Ubah status OKR ini jadi '+s+'? OKR akan hanya bisa dibaca sampai diaktifkan lagi.'))return;
+  mutate({action:'okr_status',status:s},'Status OKR: '+s).then(function(){loadList();});
+}
+function changePin(){
+  var a=$('pn1').value,b=$('pn2').value;
+  if(!/^\d{4,8}$/.test(a)){toast('PIN baru harus 4-8 angka',true);return;}
+  if(a!==b){toast('Kedua PIN baru tidak sama',true);return;}
+  S.busy=true;act({action:'pin_change',newPin:a}).then(function(){S.busy=false;S.pin=a;ss('pin_'+S.okr,a);toast('PIN diganti. Pakai PIN baru mulai sekarang.');$('pn1').value='';$('pn2').value='';}).catch(function(e){S.busy=false;toast(String(e.message||e),true);});
+}
+function saveMem(id){mutate({action:'member',id:id,nama:$('mn_'+id).value,posisi:$('mp_'+id).value},'Anggota tersimpan');}
+function addMem(){var n=$('nn').value;if(!n.trim()){toast('Nama wajib diisi',true);return;}mutate({action:'member',nama:n,posisi:$('np').value},'Anggota ditambahkan. Isi OKR-nya di tab Plans.');}
+function importTeam(){var f=$('imp').value;if(!f){toast('Pilih OKR sumber dulu',true);return;}
+  S.busy=true;act({action:'team_import',from:f}).then(function(j){S.busy=false;toast(j.ditambah?j.ditambah+' anggota diimpor':'Tidak ada anggota baru (semua namanya sudah ada)');return reload();}).catch(function(e){S.busy=false;toast(String(e.message||e),true);});}
+function archMem(id,a){var m=mem(id);if(a&&!confirm('Arsipkan '+m.nama+'? Dia tidak bisa dipilih lagi sampai dipulihkan, datanya tetap tersimpan.'))return;mutate({action:'memberarchive',id:id,archive:a},a?'Anggota diarsipkan':'Anggota dipulihkan');}
+function restoreKr(id){mutate({action:'krarchive',id:id,archive:false},'KR dipulihkan');}
+function doReset(){
+  if($('rsin').value!=='RESET')return;
+  if(!confirm('Yakin hapus PERMANEN semua Objective, KR, riwayat dan catatan OKR ini? Tidak bisa dibatalkan.'))return;
+  P=null;S.open={};S.ri=null;mutate({action:'reset',confirm:'RESET'},'Isi OKR dihapus. Mulai isi lagi di tab Plans.').then(function(){loadList();});
+}
+
+// ═════════════ DAFTAR OKR (home) ═════════════
+function okrSt(o){ // status kecepatan kartu: progres rata-rata KR anggota vs waktu berjalan
+  var tot=o.mulai&&o.selesai?dDiff(o.selesai,o.mulai):0,f=tot>0?clamp(dDiff(today(),o.mulai)/tot,0,1):null;
+  if(o.progress==null)return {st:'na',f:f,p:0,txt:'Belum ada KR anggota'};
+  var p=clamp(o.progress/100,0,1);
+  if(today()<o.mulai)return {st:'pre',f:f,p:p,txt:'Belum mulai'};
+  if(f==null)return {st:'na',f:f,p:p,txt:'Atur periode'};
+  var st=tierOf(p,f);return {st:st,f:f,p:p,txt:RV[st][0]};
+}
+function sortOkrs(a){var ord={Aktif:0,Selesai:1,Arsip:2};return a.slice().sort(function(x,y){return (ord[x.status]-ord[y.status])||(x.mulai<y.mulai?1:x.mulai>y.mulai?-1:0)||(x.nama<y.nama?-1:1);});}
+function okrCard(o){
+  var ps=okrSt(o),dv=divOf(o.divisi),di=LST.divisi.indexOf(dv),cc=ps.st==='done'?'ok':ps.st==='pre'?'na':ps.st,stc=o.status==='Aktif'?'<span class="chip st-'+cc+'">'+(RV[ps.st]?RV[ps.st][1]+' ':'')+esc(ps.txt)+'</span>':'<span class="chip st-na">'+esc(o.status)+'</span>';
+  return '<button class="oc" onclick="go(\'#/o/'+o.id+'\')" aria-label="Buka OKR '+esc(o.nama)+'">'+
+    '<div class="r1"><span class="dv'+(di%2?' j':'')+'">'+esc(dv.singkat)+'</span>'+stc+'</div>'+
+    '<div class="nm">'+esc(o.nama)+'</div><div class="pr">'+(o.mulai?dLabel(o.mulai)+' – '+dLabel(o.selesai):'Periode belum diatur')+' · Manager: '+esc(o.manager||'—')+'</div>'+
+    '<div class="pg"><div class="rvb rvb-'+(ps.st==='done'?'ok':ps.st)+'" style="margin:0"><i style="width:'+Math.round(ps.p*100)+'%"></i>'+(ps.f!=null&&ps.st!=='pre'?'<u style="left:'+Math.round(ps.f*100)+'%"></u>':'')+'</div><b>'+(o.progress==null?'—':Math.round(ps.p*100)+'%')+'</b></div>'+
+    '<div class="ft"><span><b>'+o.members+'</b> anggota</span><span><b>'+o.krs+'</b> KR anggota</span>'+(o.last?'<span>update terakhir '+dShort(o.last.slice(0,10))+'</span>':'<span>belum ada update nilai</span>')+'</div></button>';
+}
+function setFil(f){LST.fil=f;render();}
+function togArch(){LST.arch=!LST.arch;render();}
+function vHome(){
+  var h='<div class="home"><div class="hhead hh2"><div><div class="t">OKR</div><div class="s">Pilih OKR yang ingin dilihat. Tiap OKR punya tim, review, dan PIN sendiri.</div></div><button class="btn" onclick="newOkr()">+ Buat OKR</button></div>';
+  if(!LST.loaded){
+    if(LST.err)return h+'<div class="note bad">Gagal memuat daftar OKR: '+esc(LST.err)+'</div><button class="btn" onclick="retryList()">Coba lagi</button></div>';
+    return h+'<div class="chips"><div class="sk" style="height:38px;width:90px;border-radius:99px"></div><div class="sk" style="height:38px;width:90px;border-radius:99px"></div></div><div class="okrs"><div class="sk" style="height:158px"></div><div class="sk" style="height:158px"></div></div></div>';
+  }
+  var all=LST.okrs,nArch=all.filter(function(o){return o.status==='Arsip';}).length,vis=all.filter(function(o){return LST.arch||o.status!=='Arsip';});
+  if(!all.length){
+    return h+'<div class="card empty"><div class="big"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.6"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="6"/><circle cx="16" cy="16" r="1.5" fill="#fff"/></svg></div><b>Belum ada OKR</b><div class="mut sm" style="margin:6px 0 18px">Buat OKR pertama untuk satu tim dalam satu periode, misalnya “Marketing Q1 2027”.</div><button class="btn" onclick="newOkr()">Buat OKR</button></div>'+homeFoot()+'</div>';
+  }
+  if(LST.fil!=='all'&&!LST.divisi.some(function(d){return d.id===LST.fil;}))LST.fil='all';
+  h+='<div class="chips"><button class="fc'+(LST.fil==='all'?' on':'')+'" onclick="setFil(\'all\')">Semua<small>'+vis.length+'</small></button>'+
+    LST.divisi.map(function(d){var n=vis.filter(function(o){return o.divisi===d.id;}).length;return '<button class="fc'+(LST.fil===d.id?' on':'')+'" onclick="setFil(\''+d.id+'\')">'+esc(d.singkat)+'<small>'+n+'</small></button>';}).join('')+
+    (nArch?'<button class="tgl" onclick="togArch()">'+(LST.arch?'☑':'☐')+' Tampilkan arsip ('+nArch+')</button>':'')+'</div>';
+  if(LST.err)h+='<div class="note warn">Gagal memuat data terbaru ('+esc(LST.err)+'). Yang tampil adalah data terakhir di HP ini.</div>';
+  var list=sortOkrs(vis.filter(function(o){return LST.fil==='all'||o.divisi===LST.fil;}));
+  if(!list.length){
+    var dn=LST.fil==='all'?'':divOf(LST.fil).nama;
+    h+='<div class="card empty"><b>Belum ada OKR'+(dn?' di '+esc(dn):'')+'</b><div class="mut sm" style="margin:6px 0 18px">'+(LST.fil==='all'?'Semua OKR diarsipkan.':'Buat OKR baru untuk divisi ini, atau pilih divisi lain.')+'</div><button class="btn" onclick="newOkr()">Buat OKR</button></div>';
+  } else h+='<div class="okrs">'+list.map(okrCard).join('')+'</div>';
+  return h+homeFoot()+'</div>';
+}
+function homeFoot(){return '<div class="foot"><button onclick="adminReset()">Admin: reset PIN OKR yang terlupa</button></div>';}
+function retryList(){LST.err='';render();loadList().then(render);}
+function newOkr(){N=newForm('');go('#/new');}
+function adminReset(){
+  var okrs=sortOkrs(LST.okrs);
+  showModal('<div style="font-size:12px" class="hd">Admin</div><div style="font-weight:800;font-size:17px;margin:4px 0 4px">Reset PIN OKR</div><div class="mut sm" style="margin-bottom:12px">Untuk PIN yang terlupa. Butuh PIN Super-admin (Script property SUPERADMIN_PIN di Apps Script). Data OKR tidak berubah.</div>'+
+    '<label class="lbl" for="ar_o">OKR</label><select class="sel" id="ar_o">'+okrs.map(function(o){return '<option value="'+o.id+'">'+esc(o.nama)+' · '+esc(divOf(o.divisi).singkat)+'</option>';}).join('')+'</select>'+
+    '<div class="grid2" style="margin-top:12px"><div><label class="lbl" for="ar_s">PIN Super-admin</label><input class="inp" id="ar_s" type="password" autocomplete="off"></div><div><label class="lbl" for="ar_n">PIN OKR baru (4-8 angka)</label><input class="inp" id="ar_n" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></div></div><div id="ar_e"></div>'+
+    '<div class="row" style="margin-top:16px"><button class="btn g" onclick="closeM()">Batal</button><button class="btn sp" id="ar_b" style="flex:1" onclick="doAdminReset()">Reset PIN</button></div>');
+}
+function doAdminReset(){
+  var o=$('ar_o').value,s=$('ar_s').value,n=$('ar_n').value,e=$('ar_e');
+  if(!o||!s){e.innerHTML='<div class="note bad" style="margin-top:10px">Pilih OKR dan isi PIN Super-admin</div>';return;}
+  if(!/^\d{4,8}$/.test(n)){e.innerHTML='<div class="note bad" style="margin-top:10px">PIN OKR baru harus 4-8 angka</div>';return;}
+  var b=$('ar_b');b.disabled=true;b.textContent='Memproses…';
+  apiPost({action:'pin_reset',okr:o,sapin:s,newPin:n}).then(function(){closeM();ss('pin_'+o,null);toast('PIN OKR diganti. Beritahu Manager PIN barunya.');}).catch(function(x){var bb=$('ar_b');if(bb){bb.disabled=false;bb.textContent='Reset PIN';}var ee=$('ar_e');if(ee)ee.innerHTML='<div class="note bad" style="margin-top:10px">'+esc(String(x.message||x))+'</div>';});
+}
+
+// ═════════════ BUAT OKR ═════════════
+function newForm(from){
+  var f={nama:'',divisi:LST.fil&&LST.fil!=='all'?LST.fil:'',mulai:'',selesai:'',manager:'',pin:'',pin2:'',copy:from||'',busy:false,err:''};
+  if(from){var s=LST.okrs.filter(function(x){return x.id===from;})[0];if(s)f.divisi=s.divisi;}
+  return f;
+}
+function nset(k,v){N[k]=v;}
+function nDiv(id){N.divisi=id;render();}
+function nDate(k,v){N[k]=v;if(k==='mulai'&&v&&!N.selesai){N.selesai=addD(addM(v,3),-1);}render();}
+function nCopy(v){N.copy=v;if(v){var s=LST.okrs.filter(function(x){return x.id===v;})[0];if(s&&!N.divisi)N.divisi=s.divisi;}render();}
+function vNew(){
+  if(!N)N=newForm('');
+  var dvs=LST.divisi,h='<div class="fm"><div class="hhead"><div class="t">Buat OKR</div><div class="s">Satu OKR = satu tim dalam satu periode. Contoh: “Marketing Q1 2027”.</div></div><div class="card pad">';
+  if(N.err)h+='<div class="note bad">'+esc(N.err)+'</div>';
+  h+='<div class="f"><label class="lbl" for="nn_n">Nama OKR <span class="req">*</span></label><input class="inp" id="nn_n" maxlength="60" placeholder="mis. Marketing Q1 2027" value="'+esc(N.nama)+'" oninput="nset(\'nama\',this.value)"></div>';
+  h+='<div class="f"><label class="lbl">Divisi <span class="req">*</span></label>'+(dvs.length?'<div class="dvp">'+dvs.map(function(d){return '<button type="button" class="'+(N.divisi===d.id?'on':'')+'" onclick="nDiv(\''+d.id+'\')">'+esc(d.nama)+'<small>'+(N.divisi===d.id?'dipilih':'ketuk untuk memilih')+'</small></button>';}).join('')+'</div>':'<div class="mut sm">Memuat daftar divisi…</div>')+'</div>';
+  h+='<div class="f"><div class="grid2"><div><label class="lbl" for="nn_m">Periode mulai <span class="req">*</span></label><input class="inp" type="date" id="nn_m" value="'+esc(N.mulai)+'" onchange="nDate(\'mulai\',this.value)"></div><div><label class="lbl" for="nn_s">Periode selesai <span class="req">*</span></label><input class="inp" type="date" id="nn_s" value="'+esc(N.selesai)+'" onchange="nDate(\'selesai\',this.value)"></div></div><div class="dh">Review Bulan dan 3 Bulan dihitung dari tanggal mulai ini. Selesai terisi otomatis 3 bulan setelah mulai, silakan ubah.</div></div>';
+  h+='<div class="f"><label class="lbl" for="nn_g">Nama Manager OKR <span class="req">*</span></label><input class="inp" id="nn_g" maxlength="30" placeholder="mis. Lukman" value="'+esc(N.manager)+'" oninput="nset(\'manager\',this.value)"></div>';
+  h+='<div class="f"><div class="grid2"><div><label class="lbl" for="nn_p">PIN OKR (4–8 angka) <span class="req">*</span></label><input class="inp" id="nn_p" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password" value="'+esc(N.pin)+'" oninput="nset(\'pin\',this.value)"></div><div><label class="lbl" for="nn_q">Ulangi PIN <span class="req">*</span></label><input class="inp" id="nn_q" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password" value="'+esc(N.pin2)+'" oninput="nset(\'pin2\',this.value)"></div></div><div class="dh">PIN dipakai Manager untuk Plans, Pengaturan, dan mengisi KR perusahaan. Catat PIN-nya: kalau lupa, admin yang harus mengganti.</div></div>';
+  var srcs=sortOkrs(LST.okrs);
+  h+='<div class="f"><label class="lbl" for="nn_c">Salin dari OKR sebelumnya (opsional)</label><select class="sel" id="nn_c" onchange="nCopy(this.value)"><option value="">Tidak, mulai dari kosong</option>'+srcs.map(function(o){return '<option value="'+o.id+'"'+(N.copy===o.id?' selected':'')+'>'+esc(o.nama)+' · '+esc(divOf(o.divisi).singkat)+(o.status!=='Aktif'?' · '+o.status:'')+'</option>';}).join('')+'</select>'+
+    (N.copy?'<div class="dh">Yang disalin: anggota tim aktif, Objective, dan Key Result (nilai awal, target, satuan, induk). Nilai KR dikosongkan; riwayat dan catatan tidak ikut. Manager lama diganti Manager di atas.</div>':'')+'</div>';
+  h+='<div class="row" style="margin-top:6px"><button class="btn g" onclick="goHome()">Batal</button><button class="btn sp" id="nbtn" style="flex:1" onclick="createOkr()"'+(N.busy?' disabled':'')+'>'+(N.busy?'Membuat…':'Buat OKR')+'</button></div></div></div>';
+  return h;
+}
+function createOkr(){
+  var e='';
+  if(N.nama.trim().length<3)e='Nama OKR minimal 3 karakter';
+  else if(!N.divisi)e='Pilih divisi dulu';
+  else if(!N.mulai||!N.selesai)e='Periode mulai dan selesai wajib diisi';
+  else if(N.selesai<=N.mulai)e='Tanggal selesai harus setelah tanggal mulai';
+  else if(!N.manager.trim())e='Nama Manager wajib diisi';
+  else if(!/^\d{4,8}$/.test(N.pin))e='PIN OKR harus 4-8 angka';
+  else if(N.pin!==N.pin2)e='Kedua PIN tidak sama';
+  if(e){N.err=e;render();window.scrollTo(0,0);return;}
+  N.err='';N.busy=true;render();
+  var pin=N.pin,cp=N.copy;
+  apiPost({action:'create_okr',nama:N.nama.trim(),divisi:N.divisi,mulai:N.mulai,selesai:N.selesai,manager:N.manager.trim(),pin:pin,copyFrom:cp||''}).then(function(j){
+    ls('who_'+j.id,j.managerId);ss('pin_'+j.id,pin);N=null;
+    toast(cp?'OKR dibuat. Disalin: '+j.copied.anggota+' anggota, '+j.copied.kr+' KR.':'OKR dibuat. Isi Objective dan KR di tab Plans.');
+    loadList();go('#/o/'+j.id+(cp?'':'/pl'));
+  }).catch(function(x){N.busy=false;N.err=String(x.message||x);render();window.scrollTo(0,0);});
+}
+
+// ═════════════ SHELL + RENDER ═════════════
+var NAV=[['ov','◎','Overview',0],['rv','↗','Review',0],['or','◉','Orang',0],['pl','✎','Plans',1],['st','⚙','Pengaturan',1]];
+function logoB(){return '<div class="brand"><div class="logo">OKR</div><div><b>'+esc(CFG.brand)+'</b><small>'+esc(CFG.sub)+'</small></div></div>';}
+function setShell(on){var top=$('top'),nav=$('nav');document.body.classList.toggle('shell',on);nav.style.display=on?'':'none';top.style.display='';}
+function meBtn(){
+  var m=me();
+  if(!m)return '<button class="me no" onclick="whoMenu()">Pilih nama</button>';
+  return '<button class="me" onclick="whoMenu()" aria-label="Ganti nama">'+avatar(m.id,26)+'<span class="n">'+esc(m.nama)+'</span>'+(isMgr()?'<span class="mg">MANAGER</span>':'')+'</button>';
+}
+function render(){
+  var v=$('view'),r=R0,y=window.scrollY;
+  if(r.v==='home'){
+    setShell(false);$('topin').innerHTML=logoB();
+    v.innerHTML=vHome();return;
+  }
+  if(r.v==='new'){
+    setShell(false);$('topin').innerHTML='<button class="back" onclick="goHome()">‹ OKRs</button><div class="tt"><b>Buat OKR</b></div>';
+    v.innerHTML=vNew();return;
+  }
+  // ── di dalam satu OKR ──
+  if(S.nf){setShell(false);$('topin').innerHTML='<button class="back" onclick="goHome()">‹ OKRs</button>';v.innerHTML='<div class="gate"><div class="logo">OKR</div><div style="font-size:20px;font-weight:800">OKR tidak ditemukan</div><div class="mut sm" style="margin:6px 0 16px">OKR ini tidak ada (mungkin tautannya salah).</div><button class="btn w" onclick="goHome()">Ke daftar OKR</button></div>';return;}
+  if(!S.loaded||!D.okr){
+    setShell(false);$('topin').innerHTML='<button class="back" onclick="goHome()">‹ OKRs</button><div class="tt"><b>Memuat OKR…</b></div>';
+    v.innerHTML=S.err?'<div class="gate"><div class="note bad" style="text-align:left">Gagal memuat OKR: '+esc(S.err)+'</div><button class="btn w" onclick="retryOkr()">Coba lagi</button></div>':'<div class="okrs" style="max-width:900px"><div class="sk" style="height:90px"></div><div class="sk" style="height:200px"></div></div>';
+    return;
+  }
+  if(!(D.v>=NEED_SCRIPT)){setShell(false);v.innerHTML='<div class="gate"><div class="logo">OKR</div><div class="note bad" style="text-align:left;margin-top:16px"><b>Apps Script belum diperbarui.</b><br>App ini butuh backend versi '+NEED_SCRIPT+'. Deploy ulang: Deploy › Manage deployments › pensil › Version: New.</div><button class="btn w" onclick="retryOkr()">Muat ulang</button></div>';return;}
+  var o=D.okr,mgr=isMgr(),dv=divOf(o.divisi);
+  setShell(true);
+  $('topin').innerHTML='<button class="back" onclick="goHome()" aria-label="Kembali ke daftar OKR">‹</button>'+logoB()+
+    '<div class="sbo"><button class="back" onclick="goHome()">‹ Semua OKR</button><div class="dv" style="display:inline-block">'+esc(dv.singkat)+'</div><b>'+esc(o.nama)+'</b>'+(o.mulai?dLabel(o.mulai)+' – '+dLabel(o.selesai):'')+'</div>'+
+    '<div class="tt"><b>'+esc(o.nama)+'</b><small>'+esc(dv.nama)+(o.status!=='Aktif'?' · '+esc(o.status):'')+'</small></div>'+meBtn();
+  $('navin').innerHTML=NAV.map(function(n){var lock=n[3]&&!mgr;return '<button class="'+(S.tab===n[0]?'on':'')+'" onclick="goTab(\''+n[0]+'\')"><span class="ic">'+(lock?'🔒':n[1])+'</span><span>'+n[2]+'</span>'+(n[3]?'<span class="badge">MANAGER</span>':'')+'</button>';}).join('');
+  var h='';
+  if(S.err)h+='<div class="note warn">Gagal memuat data terbaru ('+esc(S.err)+'). Yang tampil adalah data terakhir di HP ini.</div>';
+  if(o.status!=='Aktif')h+='<div class="ro"><b>'+esc(o.status)+'</b> OKR ini hanya bisa dibaca. '+(mgr?'Aktifkan lagi di tab Pengaturan kalau perlu mengubah.':'')+'</div>';
+  else if(!S.who&&(S.tab==='ov'||S.tab==='or'))h+='<div class="idbar"><div style="flex:1"><b>Kamu hanya melihat</b><small>Pilih namamu untuk mengisi KR milikmu dan catatan mingguan.</small></div><button class="btn sm2" onclick="whoMenu()">Pilih nama</button></div>';
+  h+=S.tab==='ov'?vOv():S.tab==='rv'?vReview():S.tab==='or'?vOrang():S.tab==='pl'?vPlans():vSet();
+  v.innerHTML=h;fitAll();window.scrollTo(0,y);
+}
+function retryOkr(){S.err='';S.nf=false;render();reload();}
+
+// ═════════════ BOOT ═════════════
+(function(){
+  document.title=CFG.judul;var at=document.querySelector('meta[name="apple-mobile-web-app-title"]');if(at)at.setAttribute('content',CFG.judul);
+  if(!CFG_OK){   // config.js hilang / URL Apps Script belum diisi: jangan menembak backend apa pun
+    $('topin').innerHTML=logoB();$('nav').style.display='none';
+    $('view').innerHTML='<div class="gate"><div class="note bad" style="text-align:left;margin-top:16px"><div><b>config.js belum benar.</b><br>Isi <code>appsScriptUrl</code> di file <code>config.js</code> dengan URL /exec dari Apps Script (bentuknya https://script.google.com/macros/s/…/exec), lalu upload lagi.</div></div></div>';
+    return;}
+  try{var l=JSON.parse(ls('list')||'null');if(l&&l.okrs){LST.divisi=l.divisi||[];LST.okrs=l.okrs;LST.loaded=true;}}catch(e){}
+  window.addEventListener('hashchange',route);
+  route();
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)refreshQuiet();});
+  if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});
+})();
+</script>
+</body>
+</html>
